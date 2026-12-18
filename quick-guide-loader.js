@@ -45,6 +45,13 @@
       captions: HUB + '/captions/tech-audit-tour-v1.vtt',
       pdf: HUB + '/guides/Tech_Audit_Quick_Guide_v1.pdf', page: HUB + '/tech-audit/'
     },
+    'esign-pads': {
+      id: 'esign-pads', title: 'How Do I Install <em>Electronic Signature Pads?</em>', plain: 'How Do I Install Electronic Signature Pads?', name: 'How Do I Install Electronic Signature Pads?',
+      videoDesc: '7:43 walkthrough', pdfDesc: '11-page illustrated guide',
+      video: 'https://media.escosuave.com/electronic-signature-pads-tour-v1.mp4',
+      captions: HUB + '/captions/electronic-signature-pads-tour-v1.vtt',
+      pdf: HUB + '/guides/Electronic_Signature_Pads_Quick_Guide_v1.pdf', page: HUB + '/esign-pads/'
+    },
     'agent': {
       id: 'agent', title: 'Agent <em>Experience</em>', plain: 'Agent Experience', name: 'Support Central Agent Experience',
       videoDesc: '5:51 Agent Workspace tour', pdfDesc: '10-page Agent Workspace guide',
@@ -54,7 +61,7 @@
     }
   };
   var SECTIONS = [
-    { label: 'End User', ids: ['end-user', 'equipment', 'advisories', 'drake-install', 'tech-audit'] },
+    { label: 'End User', ids: ['end-user', 'equipment', 'advisories', 'drake-install', 'tech-audit', 'esign-pads'] },
     { label: 'Agent Experience', ids: ['agent'] }
   ];
 
