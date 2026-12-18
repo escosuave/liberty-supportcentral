@@ -70,7 +70,7 @@ html.es-lock{overflow:hidden}
 .es-md-win[data-k=video]{--w:960px}
 .es-md-bar{display:flex;align-items:center;gap:12px;padding:14px 16px 14px 22px;border-bottom:1px solid rgba(255,255,255,.08)}
 .es-md-ttl{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:3px}
-.es-md-site{font-family:'DM Serif Display',Georgia,serif;font-size:20px;line-height:1.1;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.es-md-site{display:block;font-family:'DM Serif Display',Georgia,serif;font-size:20px;line-height:1.2;color:#fff;white-space:normal;overflow-wrap:normal;text-wrap:balance}
 .es-md-site em{color:var(--es-gold);font-style:italic}
 .es-md-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);flex:none}
 .es-md-tabs button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:999px;cursor:pointer;font:600 12.5px/1 'DM Sans',system-ui,sans-serif;color:rgba(255,255,255,.72);transition:background-color .3s var(--es-ease),color .3s var(--es-ease),box-shadow .3s}
@@ -166,7 +166,7 @@ li.sc-qg-nav-item .es-gd, li.sc-qg-nav-item .es-gd-menu{z-index:1200}
 .sc-qg-item-ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(150deg,#2A4F8C,#17315C 80%);border:1px solid rgba(200,153,58,.45)}
 .sc-qg-item-ic .es-ic.pdf{width:17px;height:21px}
 .sc-qg-item-ic .es-ic.vid{width:22px;height:22px}
-.sc-qg-item-name{display:block;font:600 13.5px/1.2 'DM Sans',system-ui,sans-serif;color:#fff}
+.sc-qg-item-name{display:block;font:600 13.5px/1.25 'DM Sans',system-ui,sans-serif;color:#fff;white-space:normal;overflow-wrap:normal;text-wrap:balance}
 .sc-qg-item-desc{display:block;margin-top:2px;font:400 11.5px/1.3 'DM Sans',system-ui,sans-serif;color:rgba(255,255,255,.64)}
 .sc-qg-item-go{display:grid;place-items:center;width:22px;height:22px;color:rgba(255,255,255,.4);transition:transform .35s var(--es-ease),color .2s}
 .sc-qg-item-go svg{width:13px;height:13px}

@@ -12,14 +12,14 @@
   var HUB = 'https://escosuave.github.io/liberty-supportcentral';
   var GUIDES = {
     'end-user': {
-      id: 'end-user', title: 'End User <em>Quick Guide</em>', plain: 'End User Quick Guide', name: 'Support Central End User',
+      id: 'end-user', title: 'How Do I Use <em>Support Central?</em>', plain: 'How Do I Use Support Central?', name: 'How Do I Use Support Central?',
       videoDesc: '6:33 walkthrough', pdfDesc: '14-page illustrated guide',
       video: 'https://media.escosuave.com/support-central-end-user-tour-v2.mp4',
       captions: HUB + '/captions/support-central-end-user-tour-v2.vtt',
       pdf: HUB + '/guides/Support_Central_End_User_Quick_Guide_v2.pdf', page: HUB + '/end-user/'
     },
     'equipment': {
-      id: 'equipment', title: 'Equipment <em>Requirements</em>', plain: 'Equipment Requirements', name: 'Equipment Requirements',
+      id: 'equipment', title: 'What Are the <em>Equipment Requirements</em> for My Office?', plain: 'What Are the Equipment Requirements for My Office?', name: 'What Are the Equipment Requirements for My Office?',
       videoDesc: '4:26 overview', pdfDesc: '7-page US &amp; Canada checklist',
       video: 'https://media.escosuave.com/equipment-requirements-tour-v1.mp4',
       captions: HUB + '/captions/equipment-requirements-tour-v1.vtt',
