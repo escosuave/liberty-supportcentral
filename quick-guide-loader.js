@@ -31,6 +31,20 @@
       video: 'https://media.escosuave.com/advisories-and-updates-tour-v1.mp4',
       pdf: HUB + '/guides/Advisories_and_Updates_Quick_Guide_v1.pdf', page: HUB + '/advisories/'
     },
+    'drake-install': {
+      id: 'drake-install', title: 'How Do I Install <em>Drake Desktop?</em>', plain: 'How Do I Install Drake Desktop?', name: 'How Do I Install Drake Desktop?',
+      videoDesc: '9:20 walkthrough', pdfDesc: '14-page illustrated guide',
+      video: 'https://media.escosuave.com/drake-desktop-install-tour-v1.mp4',
+      captions: HUB + '/captions/drake-desktop-install-tour-v1.vtt',
+      pdf: HUB + '/guides/Drake_Desktop_Install_Quick_Guide_v1.pdf', page: HUB + '/drake-install/'
+    },
+    'tech-audit': {
+      id: 'tech-audit', title: 'How Do I Request a <em>Tech Audit?</em>', plain: 'How Do I Request a Tech Audit?', name: 'How Do I Request a Tech Audit?',
+      videoDesc: '4:06 walkthrough', pdfDesc: '8-page illustrated guide',
+      video: 'https://media.escosuave.com/tech-audit-tour-v1.mp4',
+      captions: HUB + '/captions/tech-audit-tour-v1.vtt',
+      pdf: HUB + '/guides/Tech_Audit_Quick_Guide_v1.pdf', page: HUB + '/tech-audit/'
+    },
     'agent': {
       id: 'agent', title: 'Agent <em>Experience</em>', plain: 'Agent Experience', name: 'Support Central Agent Experience',
       videoDesc: '5:51 Agent Workspace tour', pdfDesc: '10-page Agent Workspace guide',
@@ -40,7 +54,7 @@
     }
   };
   var SECTIONS = [
-    { label: 'End User', ids: ['end-user', 'equipment', 'advisories'] },
+    { label: 'End User', ids: ['end-user', 'equipment', 'advisories', 'drake-install', 'tech-audit'] },
     { label: 'Agent Experience', ids: ['agent'] }
   ];
 
