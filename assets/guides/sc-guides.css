@@ -41,7 +41,7 @@ h1 em{color:var(--gold);font-style:italic}
 .card .body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;gap:10px}
 .pill{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:rgba(200,153,58,.16);color:var(--gold2);border:1px solid var(--line)}
 .pill.staff{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-.card h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:26px;line-height:1.15;margin:2px 0 0;color:#fff}
+.card h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:26px;line-height:1.15;margin:2px 0 0;color:#fff;text-wrap:balance}
 .card p{margin:0;color:var(--muted);font-size:15px;flex:1}
 .card .meta{font-size:13px;color:#9AA7BF}
 .card .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -50,7 +50,7 @@ h1 em{color:var(--gold);font-style:italic}
 .note b{color:#fff}
 .note a{font-weight:700}
 .guide-hero{padding:40px 0 18px}
-.guide-hero h1{font-size:clamp(32px,5vw,54px)}
+.guide-hero h1{font-size:clamp(32px,5vw,54px);text-wrap:balance}
 .crumbs{font-size:13.5px;color:var(--muted);margin:0 0 14px}
 .crumbs a{color:var(--gold2);text-decoration:none}
 .crumbs a:hover{text-decoration:underline}
