@@ -14,9 +14,9 @@
     'end-user': {
       id: 'end-user', title: 'How Do I Use <em>Support Central?</em>', plain: 'How Do I Use Support Central?', name: 'How Do I Use Support Central?',
       videoDesc: '6:33 walkthrough', pdfDesc: '14-page illustrated guide',
-      video: 'https://media.escosuave.com/support-central-end-user-tour-v2.mp4',
-      captions: HUB + '/captions/support-central-end-user-tour-v2.vtt',
-      pdf: HUB + '/guides/Support_Central_End_User_Quick_Guide_v2.pdf', page: HUB + '/end-user/'
+      video: 'https://media.escosuave.com/support-central-end-user-tour-v3.mp4',
+      captions: HUB + '/captions/support-central-end-user-tour-v3.vtt',
+      pdf: HUB + '/guides/Support_Central_End_User_Quick_Guide_v3.pdf', page: HUB + '/end-user/'
     },
     'equipment': {
       id: 'equipment', title: 'What Are the <em>Equipment Requirements</em> for My Office?', plain: 'What Are the Equipment Requirements for My Office?', name: 'What Are the Equipment Requirements for My Office?',
