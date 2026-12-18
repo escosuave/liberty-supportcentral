@@ -1,0 +1,623 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:05.095
+Welcome to the Support Central Quick
+Guide: How Do I Install Drake Desktop?
+
+2
+00:00:05.795 --> 00:00:08.307
+This walkthrough takes you through every step,
+
+3
+00:00:08.327 --> 00:00:13.144
+from getting ready and finding your account
+details, to downloading, installing,
+
+4
+00:00:13.164 --> 00:00:15.816
+networking, configuring, and getting help.
+
+5
+00:00:17.015 --> 00:00:22.793
+Drake Desktop is the US tax software that
+Liberty Tax licenses for its offices.
+
+6
+00:00:22.813 --> 00:00:25.681
+Liberty provides all Drake licensing,
+
+7
+00:00:25.701 --> 00:00:28.781
+so offices should never buy
+a commercial Drake license.
+
+8
+00:00:29.381 --> 00:00:32.392
+Drake is installed once, on the Processor.
+
+9
+00:00:32.412 --> 00:00:37.670
+The Processor is the computer that holds the
+Drake program and all of the office's Drake data.
+
+10
+00:00:38.270 --> 00:00:43.698
+In a standalone office, the Processor
+is the only computer that uses Drake.
+
+11
+00:00:43.718 --> 00:00:48.060
+In a networked office, Tax Prep
+computers do not install Drake.
+
+12
+00:00:48.080 --> 00:00:52.257
+They open it from the Processor through
+a mapped network drive, usually Z:.
+
+13
+00:00:52.857 --> 00:00:57.049
+To tell which computer is the Processor,
+right-click the Drake shortcut,
+
+14
+00:00:57.069 --> 00:00:59.499
+choose Properties, and read the Target.
+
+15
+00:00:59.519 --> 00:01:02.723
+A target that starts with
+C: means the Processor.
+
+16
+00:01:02.743 --> 00:01:06.095
+A target that starts with Z:
+means a Tax Prep computer.
+
+17
+00:01:07.295 --> 00:01:10.710
+Before you install, work through
+the pre-install checklist.
+
+18
+00:01:11.311 --> 00:01:15.840
+Make sure you have the download link, your
+Drake account number, your serial number,
+
+19
+00:01:15.860 --> 00:01:17.128
+and your office EFIN.
+
+20
+00:01:17.148 --> 00:01:20.940
+You need the Processor running Windows
+with administrator permissions,
+
+21
+00:01:20.960 --> 00:01:22.310
+and an internet connection.
+
+22
+00:01:22.910 --> 00:01:27.596
+Drake supports Windows 10 and
+Windows 11 with the latest updates.
+
+23
+00:01:27.616 --> 00:01:31.146
+A 2 GHz processor and 4 GB
+of memory are the minimum.
+
+24
+00:01:31.166 --> 00:01:35.871
+For better performance, Drake
+recommends Windows Professional, 64-bit,
+
+25
+00:01:35.891 --> 00:01:41.115
+a faster multi-core processor,
+and a solid-state drive.
+
+26
+00:01:41.715 --> 00:01:45.463
+For a networked office, every
+computer needs Windows Pro,
+
+27
+00:01:45.483 --> 00:01:49.125
+a wired Ethernet connection,
+and current Windows updates.
+
+28
+00:01:49.145 --> 00:01:51.651
+Wi-Fi is not supported for networked Drake.
+
+29
+00:01:52.251 --> 00:01:57.187
+Antivirus software that scans Drake
+folders in real time can block updates,
+
+30
+00:01:57.207 --> 00:01:59.762
+slow Drake down, or lock files.
+
+31
+00:01:59.782 --> 00:02:03.675
+Add exclusions for the Drake program
+folder, the Drake data folder,
+
+32
+00:02:03.695 --> 00:02:05.362
+and the shared network path.
+
+33
+00:02:05.382 --> 00:02:08.239
+If you are not sure, submit
+a ticket on Support Central.
+
+34
+00:02:09.439 --> 00:02:12.061
+Next, find your Drake account details.
+
+35
+00:02:12.081 --> 00:02:16.549
+Sign in to the Liberty Resource
+Center, go to Tools, click See All,
+
+36
+00:02:16.569 --> 00:02:17.963
+and select Admin System.
+
+37
+00:02:18.563 --> 00:02:23.338
+Choose your office, click the Settings tab,
+and scroll to the bottom of the page.
+
+38
+00:02:23.358 --> 00:02:27.788
+The Drake Account section lists the
+current-year account number, install password,
+
+39
+00:02:27.808 --> 00:02:28.834
+and serial number.
+
+40
+00:02:29.434 --> 00:02:32.873
+Prior-year serial numbers are
+not listed in the Admin System.
+
+41
+00:02:32.893 --> 00:02:36.136
+For 2012 and later, each office
+has its own serial number,
+
+42
+00:02:36.156 --> 00:02:41.947
+so submit a Technical Support ticket on Support Central
+with your office number and the tax years you need.
+
+43
+00:02:42.547 --> 00:02:45.874
+For 2009 through 2011, Liberty
+uses shared serial numbers,
+
+44
+00:02:45.894 --> 00:02:51.226
+which are listed in the prior-year serial
+numbers article on Support Central.
+
+45
+00:02:52.426 --> 00:02:57.575
+Now download Drake. Sign in to Support
+Central at supportcentral.libertytax.net,
+
+46
+00:02:57.595 --> 00:03:01.869
+and open Download Drake
+Desktop (All Supported Years).
+
+47
+00:03:02.469 --> 00:03:05.550
+Choose the tax year you need,
+click its download link,
+
+48
+00:03:05.570 --> 00:03:07.888
+and save the installer on the Processor.
+
+49
+00:03:07.908 --> 00:03:11.723
+Only installers from the official
+Liberty download links are supported.
+
+50
+00:03:12.323 --> 00:03:16.568
+One important check. If Drake Desktop
+2025 was installed before January 6, 2026,
+
+51
+00:03:16.588 --> 00:03:19.355
+a critical update is required.
+
+52
+00:03:19.375 --> 00:03:23.330
+Install the January 6 update
+package on the Processor only,
+
+53
+00:03:23.350 --> 00:03:25.630
+never on Tax Prep computers.
+
+54
+00:03:25.650 --> 00:03:32.873
+Afterward, the Software Configuration Update
+screen should appear before the sign-in screen.
+
+55
+00:03:34.073 --> 00:03:38.096
+To install, go to the Processor,
+right-click the installer,
+
+56
+00:03:38.116 --> 00:03:42.388
+and choose Run as administrator.
+Click Yes if Windows asks for permission.
+
+57
+00:03:42.988 --> 00:03:47.507
+Choose the Drake Desktop program for the
+tax year, accept the license agreement,
+
+58
+00:03:47.527 --> 00:03:51.556
+and keep the default installation folder
+unless your office setup has changed.
+
+59
+00:03:52.156 --> 00:03:54.595
+Review the installation details.
+
+60
+00:03:54.615 --> 00:03:57.808
+If a list of states appears,
+choose the ones you need.
+
+61
+00:03:57.828 --> 00:04:03.627
+Preseason releases do not include state
+programs, which usually arrive in January.
+
+62
+00:04:04.227 --> 00:04:06.959
+Enter your Drake account
+number and serial number.
+
+63
+00:04:06.979 --> 00:04:11.393
+If they do not match, check both values
+in the Admin System before you continue.
+
+64
+00:04:11.993 --> 00:04:16.620
+Click through any IRS Security
+Summit pages, click Install,
+
+65
+00:04:16.640 --> 00:04:22.083
+and let any prerequisites install. When you
+see Installation Complete, click Finish.
+
+66
+00:04:22.103 --> 00:04:25.868
+A Drake Desktop icon on the
+desktop confirms the install.
+
+67
+00:04:27.068 --> 00:04:31.030
+If your office uses more than
+one computer, network Drake next.
+
+68
+00:04:31.050 --> 00:04:33.728
+First, confirm Drake opens on the Processor.
+
+69
+00:04:34.328 --> 00:04:39.997
+On the Processor, open File Explorer,
+right-click the Drake folder, open Properties,
+
+70
+00:04:40.017 --> 00:04:41.634
+and click the Sharing tab.
+
+71
+00:04:41.654 --> 00:04:46.284
+Share the folder with Read and Write
+permissions, and note the network path,
+
+72
+00:04:46.304 --> 00:04:52.125
+which is a UNC path such
+as \\DUCKBURG-PROC\Drake25.
+
+73
+00:04:52.725 --> 00:04:57.489
+On each Tax Prep computer,
+open File Explorer, click This PC,
+
+74
+00:04:57.509 --> 00:04:59.427
+and choose Map network drive.
+
+75
+00:04:59.447 --> 00:05:04.714
+Choose the drive letter Z:, enter the
+network path, check Reconnect at sign-in,
+
+76
+00:05:04.734 --> 00:05:05.724
+and click Finish.
+
+77
+00:05:06.323 --> 00:05:10.633
+Then run Drake's workstation
+setup program, NWClient.
+
+78
+00:05:10.653 --> 00:05:21.410
+Press the Windows key + R, type
+Z:\Drake25\nwclient\nwclient.exe, and click OK.
+
+79
+00:05:22.010 --> 00:05:25.738
+Click Run if asked, click Yes
+to add the desktop shortcuts,
+
+80
+00:05:25.758 --> 00:05:28.388
+and install the Drake
+prerequisites if prompted.
+
+81
+00:05:28.408 --> 00:05:33.491
+Repeat on every Tax Prep computer, then
+test that Drake opens from the Z: drive.
+
+82
+00:05:34.691 --> 00:05:39.328
+Now configure Drake for your Liberty
+office. Open Drake on the Processor.
+
+83
+00:05:39.348 --> 00:05:43.857
+The Software Configuration Update
+Program, called SCUP, opens.
+
+84
+00:05:44.457 --> 00:05:48.621
+Enter the Drake account
+number and EFIN, click Sync,
+
+85
+00:05:48.641 --> 00:05:51.596
+and when synchronization
+completes, click Continue.
+
+86
+00:05:51.616 --> 00:05:55.010
+Confirm the account and
+serial number if Drake asks.
+
+87
+00:05:55.610 --> 00:06:00.766
+Create the ADMIN account with a strong
+password, and choose a security question.
+
+88
+00:06:00.786 --> 00:06:04.428
+Store them securely. Technical
+Support cannot recover them,
+
+89
+00:06:04.448 --> 00:06:08.687
+and Drake passwords must
+be changed every 180 days.
+
+90
+00:06:09.287 --> 00:06:11.778
+Install the first updates when prompted.
+
+91
+00:06:11.798 --> 00:06:18.003
+In Drake 2025 and later, prior-year
+settings and states update automatically.
+
+92
+00:06:18.023 --> 00:06:20.868
+Wait for the complete messages,
+then click Continue.
+
+93
+00:06:21.468 --> 00:06:24.964
+Multi-factor authentication
+is optional, but advised.
+
+94
+00:06:24.984 --> 00:06:31.676
+If the Setup Assistant appears, complete
+only the ERO, Firms, and Preparers sections,
+
+95
+00:06:31.696 --> 00:06:34.663
+unless Liberty Technology
+Support directs otherwise.
+
+96
+00:06:35.863 --> 00:06:41.931
+Sign in as ADMIN to add preparers.
+Go to Setup, then Preparers, and click Add.
+
+97
+00:06:41.951 --> 00:06:45.444
+Enter the preparer's details and PTIN.
+
+98
+00:06:45.464 --> 00:06:49.758
+The recommended PIN signature is
+the last five digits of the PTIN.
+
+99
+00:06:50.358 --> 00:06:55.923
+Assign the preparer to a security group,
+such as Admin or Full, then save.
+
+100
+00:06:55.943 --> 00:07:01.023
+Before production, check Setup
+> Options and Setup > Pricing.
+
+101
+00:07:01.623 --> 00:07:06.260
+Sync Drake at least once every day you
+use it, on the main Drake computer.
+
+102
+00:07:06.280 --> 00:07:10.360
+Open Drake, click Sync on the
+Software Configuration Update window,
+
+103
+00:07:10.380 --> 00:07:15.111
+and wait for it to finish. The sync
+brings in acknowledgements and updates.
+
+104
+00:07:15.711 --> 00:07:18.567
+State programs are released in January,
+
+105
+00:07:18.587 --> 00:07:22.917
+and Drake 2025 and later
+adds them automatically.
+
+106
+00:07:22.937 --> 00:07:26.167
+Also note that Drake Pay, Drake Portals,
+
+107
+00:07:26.187 --> 00:07:29.717
+and Drake Signature are not
+supported for Liberty offices.
+
+108
+00:07:29.737 --> 00:07:33.533
+Use the Invoicing System on
+LINK, and Fusion, instead.
+
+109
+00:07:34.733 --> 00:07:36.547
+A quick look at the Drake 2026 release.
+
+110
+00:07:36.567 --> 00:07:46.029
+Drake Software is planning on releasing Drake Desktop 2026
+with the Fusion update by the 2nd week of January 2027.
+
+111
+00:07:46.629 --> 00:07:50.952
+As the release date approaches, Support
+Central will post more information,
+
+112
+00:07:50.972 --> 00:07:54.152
+including instructions for
+downloading and installing.
+
+113
+00:07:54.172 --> 00:07:57.628
+Until then, keep your Drake
+Processing PCs up to date.
+
+114
+00:07:58.828 --> 00:08:01.072
+Here is a quick troubleshooting guide.
+
+115
+00:08:01.092 --> 00:08:03.872
+If the sync screen does
+not appear in Drake 2025,
+
+116
+00:08:03.892 --> 00:08:07.948
+install the January 6 update on the Processor.
+
+117
+00:08:08.548 --> 00:08:14.599
+Reason 22 means a file is locked. Close
+Drake, Drake Documents, Drake Scheduler,
+
+118
+00:08:14.619 --> 00:08:18.501
+and automatic backups on every
+computer, then get updates again.
+
+119
+00:08:19.101 --> 00:08:23.716
+Reason 36 and Reason 9 mean a file
+does not match or may be corrupt.
+
+120
+00:08:23.736 --> 00:08:26.341
+Note the patch number and submit a ticket.
+
+121
+00:08:26.361 --> 00:08:31.666
+For Error 57 or connection problems,
+check your internet, restart the modem,
+
+122
+00:08:31.686 --> 00:08:34.527
+and check firewall settings.
+
+123
+00:08:35.127 --> 00:08:37.601
+If you see "Drake Tax Software is open,
+
+124
+00:08:37.621 --> 00:08:41.726
+possibly on another computer,"
+close Drake on every computer,
+
+125
+00:08:41.746 --> 00:08:43.513
+and restart the Processor if needed.
+
+126
+00:08:44.713 --> 00:08:50.497
+Let's recap. Get ready, find your details,
+download, install on the Processor,
+
+127
+00:08:50.517 --> 00:08:54.211
+network your Tax Prep computers,
+configure Drake, and verify.
+
+128
+00:08:54.811 --> 00:09:01.035
+If you need help, sign in to Support Central at
+supportcentral.libertytax.net and submit a Technical Support ticket,
+
+129
+00:09:01.055 --> 00:09:07.861
+or call Liberty Tax Technical
+Support at 1-800-515-8051.
+
+130
+00:09:09.261 --> 00:09:10.387
+Thank you for watching.
+
+131
+00:09:10.407 --> 00:09:16.329
+This guide was prepared by Gerald Crawford,
+AVP, Support Services, Liberty Tax.
