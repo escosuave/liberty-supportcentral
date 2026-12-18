@@ -1,0 +1,271 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:03.954
+Welcome to the Liberty Tax
+Equipment Requirements guide.
+
+2
+00:00:03.974 --> 00:00:07.680
+Here is the standard tax office
+hardware stack at a glance.
+
+3
+00:00:08.280 --> 00:00:12.583
+Windows 11 Pro workstations on Intel or AMD,
+
+4
+00:00:12.603 --> 00:00:18.283
+an approved HP LaserJet check printer
+on USB, a dedicated document scanner,
+
+5
+00:00:18.303 --> 00:00:22.346
+one router with a Gigabit switch,
+and the security baseline.
+
+6
+00:00:23.146 --> 00:00:26.767
+First, why sticking to the standard
+guidelines matters so much.
+
+7
+00:00:27.267 --> 00:00:31.832
+On the busiest January and
+February days, every minute counts.
+
+8
+00:00:31.852 --> 00:00:36.674
+Standard equipment keeps tax preparation,
+printing, and intake moving.
+
+9
+00:00:37.174 --> 00:00:39.924
+It also means no scramble on peak days,
+
+10
+00:00:39.944 --> 00:00:43.539
+because problems are rarer and
+fixes are planned before the season.
+
+11
+00:00:44.039 --> 00:00:47.373
+Tech Support resolves issues faster, too,
+
+12
+00:00:47.393 --> 00:00:52.467
+because agents know the standard setup and
+can give proven fixes through Support Central.
+
+13
+00:00:52.967 --> 00:00:57.848
+Standard hardware keeps your software
+and peripherals compatible, so Fusion,
+
+14
+00:00:57.868 --> 00:01:01.261
+Drake Desktop, check and
+return printing, scanning,
+
+15
+00:01:01.281 --> 00:01:03.540
+and Topaz signature pads work together.
+
+16
+00:01:04.040 --> 00:01:09.942
+And it protects client tax data, with
+Windows 11 Pro security, drive encryption,
+
+17
+00:01:09.962 --> 00:01:12.391
+and encrypted backups supporting compliance.
+
+18
+00:01:13.191 --> 00:01:16.496
+Next, workstation and
+operating system standards.
+
+19
+00:01:16.996 --> 00:01:21.361
+Every workstation needs
+Windows 11 Pro, 64-bit.
+
+20
+00:01:21.381 --> 00:01:30.572
+The minimum is an Intel or AMD Dual Core
+at 2.6 GHz, 8 GB of RAM, and a 128 GB SSD.
+
+21
+00:01:31.072 --> 00:01:37.128
+Recommended for peak season: an Intel
+or AMD Quad Core at 3.2 GHz or faster,
+
+22
+00:01:37.148 --> 00:01:44.146
+16 GB of RAM or more,
+and a 256 GB SSD or larger.
+
+23
+00:01:44.646 --> 00:01:49.057
+Pro includes the remote support
+and security tools Support uses.
+
+24
+00:01:49.077 --> 00:01:54.221
+Windows Home can be upgraded to
+Pro in the Microsoft Store for $99.
+
+25
+00:01:54.721 --> 00:01:59.963
+Avoid common buying mistakes:
+Windows Home, Basic, or Starter, Macs,
+
+26
+00:01:59.983 --> 00:02:01.226
+and Chromebooks.
+
+27
+00:02:01.246 --> 00:02:05.874
+Also avoid ARM processors such as
+Snapdragon, and Intel U processors.
+
+28
+00:02:06.674 --> 00:02:09.382
+Now, the peripherals that keep lines moving.
+
+29
+00:02:09.882 --> 00:02:15.652
+The check printer is required: an approved
+HP LaserJet, connected by USB only,
+
+30
+00:02:15.672 --> 00:02:19.577
+with MICR toner. Networked check
+printers are not supported.
+
+31
+00:02:19.597 --> 00:02:24.174
+In Canada, LibCycle cheque
+printing also needs a PCL5 driver.
+
+32
+00:02:24.674 --> 00:02:30.311
+Most offices add one or two front office
+printers for intake documents and client copies.
+
+33
+00:02:30.811 --> 00:02:35.148
+A dedicated document scanner is
+essential for paperless workflows.
+
+34
+00:02:35.168 --> 00:02:37.823
+ScanSnap iX series models are recommended.
+
+35
+00:02:37.843 --> 00:02:44.436
+It needs a document feeder, direct
+USB, 300 DPI, PDF scanning, TWAIN,
+
+36
+00:02:44.456 --> 00:02:48.050
+single-pass duplex, and 40
+or more pages per minute.
+
+37
+00:02:48.550 --> 00:02:51.911
+Signature pads and card readers are optional.
+
+38
+00:02:51.931 --> 00:02:57.777
+Choose from the listed Topaz models,
+and the supported MSR90 USB card reader.
+
+39
+00:02:58.577 --> 00:03:02.520
+Now, network, security,
+and pre-season readiness.
+
+40
+00:03:03.020 --> 00:03:07.446
+Use the ISP provided router,
+only one router per office,
+
+41
+00:03:07.466 --> 00:03:12.400
+and a Gigabit switch with enough ports.
+A professional install is recommended.
+
+42
+00:03:12.900 --> 00:03:16.651
+Wired connections are preferred
+for tax preparation systems.
+
+43
+00:03:16.671 --> 00:03:20.670
+Recommended internet speed
+is 40 Mbps down and 20 up.
+
+44
+00:03:21.170 --> 00:03:24.219
+Plan failover internet: T-Mobile in the U.S.,
+
+45
+00:03:24.239 --> 00:03:28.108
+or LTE or 5G options from
+your provider in Canada.
+
+46
+00:03:28.608 --> 00:03:33.499
+Keep Defender Antivirus and Windows
+Firewall on, and use drive encryption,
+
+47
+00:03:33.519 --> 00:03:36.493
+encrypted backups, and approved software only.
+
+48
+00:03:36.993 --> 00:03:39.491
+Before the season, request a Tech Audit.
+
+49
+00:03:39.511 --> 00:03:48.330
+Log in to Support Central at
+https://supportcentral.libertytax.net/ or call 1-800-515-8051.
+
+50
+00:03:49.130 --> 00:03:52.341
+Here is your buying and pre-season checklist.
+
+51
+00:03:52.841 --> 00:03:59.044
+Confirm Windows 11 Pro on Intel or AMD,
+with Defender and the Firewall on,
+
+52
+00:03:59.064 --> 00:04:01.426
+and meet the memory and SSD standards.
+
+53
+00:04:01.926 --> 00:04:05.768
+Use an approved USB check
+printer with MICR toner,
+
+54
+00:04:05.788 --> 00:04:07.652
+and a dedicated scanner with a feeder.
+
+55
+00:04:08.152 --> 00:04:12.226
+Keep one router and a Gigabit
+switch, prefer wired connections,
+
+56
+00:04:12.246 --> 00:04:16.446
+plan failover internet, and keep
+encryption and backups in place.
+
+57
+00:04:16.946 --> 00:04:20.540
+Stick to the standard, and your
+office is ready for the season.
