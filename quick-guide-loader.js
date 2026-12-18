@@ -25,6 +25,12 @@
       captions: HUB + '/captions/equipment-requirements-tour-v1.vtt',
       pdf: HUB + '/guides/Equipment_Requirements_Quick_Guide_v2.pdf', page: HUB + '/equipment/'
     },
+    'advisories': {
+      id: 'advisories', title: 'How Do I Use <em>Advisories &amp; Updates?</em>', plain: 'How Do I Use Advisories & Updates?', name: 'How Do I Use Advisories &amp; Updates?',
+      videoDesc: '3:17 walkthrough', pdfDesc: '6-page illustrated guide',
+      video: 'https://media.escosuave.com/advisories-and-updates-tour-v1.mp4',
+      pdf: HUB + '/guides/Advisories_and_Updates_Quick_Guide_v1.pdf', page: HUB + '/advisories/'
+    },
     'agent': {
       id: 'agent', title: 'Agent <em>Experience</em>', plain: 'Agent Experience', name: 'Support Central Agent Experience',
       videoDesc: '5:51 Agent Workspace tour', pdfDesc: '10-page Agent Workspace guide',
@@ -34,7 +40,7 @@
     }
   };
   var SECTIONS = [
-    { label: 'End User', ids: ['end-user', 'equipment'] },
+    { label: 'End User', ids: ['end-user', 'equipment', 'advisories'] },
     { label: 'Agent Experience', ids: ['agent'] }
   ];
 
