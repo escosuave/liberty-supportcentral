@@ -12,7 +12,7 @@
   var HUB = 'https://escosuave.github.io/liberty-supportcentral';
   var GUIDES = {
     'end-user': {
-      id: 'end-user', title: 'How do I submit a support ticket and learn how to navigate <em>Support Central?</em>', plain: 'How do I submit a support ticket and learn how to navigate Support Central?', name: 'How do I submit a support ticket and learn how to navigate Support Central?',
+      id: 'end-user', title: 'How Do I Submit Support Tickets &amp; Access <em>KB Articles?</em>', plain: 'How Do I Submit Support Tickets & Access KB Articles?', name: 'How Do I Submit Support Tickets &amp; Access KB Articles?',
       videoDesc: '6:23 walkthrough', pdfDesc: '14-page illustrated guide',
       cardDesc: 'Sign in, search the Knowledge Base, submit Tech Support and Tax Support tickets, and track them to resolution.',
       video: 'https://media.escosuave.com/support-central-end-user-tour-v4.mp4',
