@@ -74,10 +74,18 @@
       video: 'https://media.escosuave.com/support-central-agent-tour-v3.mp4',
       captions: HUB + '/captions/support-central-agent-tour-v3.vtt',
       pdf: HUB + '/guides/Support_Central_Agent_Quick_Guide_v1.pdf', page: HUB + '/agent/'
+    },
+    'fusion-check-printer': {
+      id: 'fusion-check-printer', title: 'How do I install, configure, and print from the new <em>Fusion Check Printer App</em> (Previously OCP)', plain: 'How do I install, configure, and print from the new Fusion Check Printer App (Previously OCP)', name: 'How do I install, configure, and print from the new Fusion Check Printer App (Previously OCP)',
+      videoDesc: '6:01 walkthrough', pdfDesc: '8-page illustrated guide',
+      cardDesc: 'Install and register Fusion Check Print, configure your local MICR printer, align a test check, print checks and PDF reports, and move computers yourself.',
+      video: 'https://media.escosuave.com/fusion-check-printer-tour-v1.mp4',
+      captions: HUB + '/captions/fusion-check-printer-tour-v1.vtt',
+      pdf: HUB + '/guides/Fusion_Check_Printer_Quick_Guide_v1.pdf', page: HUB + '/fusion-check-printer/'
     }
   };
   var SECTIONS = [
-    { label: 'End User', ids: ['end-user', 'equipment', 'advisories', 'drake-install', 'tech-audit', 'esign-pads', 'remote-access'] },
+    { label: 'End User', ids: ['end-user', 'equipment', 'advisories', 'drake-install', 'tech-audit', 'esign-pads', 'remote-access', 'fusion-check-printer'] },
     { label: 'Agent Experience', ids: ['agent'] }
   ];
   var ARTICLE_GUIDES = {
@@ -86,7 +94,9 @@
     '36789130948887': 'drake-install',
     '360058193954': 'tech-audit',
     '360057493593': 'esign-pads',
-    '1500000073102': 'remote-access'
+    '1500000073102': 'remote-access',
+    '27768525967511': 'fusion-check-printer',
+    '44899694201239': 'fusion-check-printer'
   };
 
   var IQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>';
