@@ -106,6 +106,21 @@
   var IX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
   var IPDFI = '<span class="es-ic pdf" aria-hidden="true"></span>';
   var IVIDI = '<span class="es-ic vid" aria-hidden="true"></span>';
+
+  /* Media Metrics (mediametrics.escosuave.com): fire-and-forget count of each Quick Guide
+     video or PDF open. Never blocks or changes the viewer if the beacon is unavailable. */
+  var MM_HIT = 'https://mediametrics.escosuave.com/api/hit';
+  function trackMediaOpen(slug, kind, source) {
+    try {
+      if (!slug || (kind !== 'video' && kind !== 'pdf')) return;
+      var body = JSON.stringify({ slug: slug, kind: kind, source: source || 'sc-loader' });
+      if (navigator.sendBeacon) {
+        if (navigator.sendBeacon(MM_HIT, new Blob([body], { type: 'text/plain' }))) return;
+      }
+      if (window.fetch) fetch(MM_HIT, { method: 'POST', body: body, keepalive: true, mode: 'cors', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+    } catch (_) {}
+  }
+
   var hoverOK = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
   var viewer = null;
   var activeMenu = null;
@@ -218,8 +233,10 @@
         foot.textContent = 'Not seeing every page? Use Open in new tab.';
       }
     }
-    v.show = function (cfg, kind, opener) {
+    v.show = function (cfg, kind, opener, source) {
       clearTimeout(v.t);
+      v.source = source || 'sc-loader';
+      trackMediaOpen(cfg.id, kind === 'pdf' ? 'pdf' : 'video', v.source);
       if (activeMenu) activeMenu.close();
       v.cfg = cfg;
       v.opener = opener || null;
@@ -242,7 +259,11 @@
     root.querySelector('.es-md-bg').addEventListener('click', v.hide);
     xb.addEventListener('click', v.hide);
     Array.prototype.forEach.call(tabs, function (t) {
-      t.addEventListener('click', function () { render(t.getAttribute('data-k')); });
+      t.addEventListener('click', function () {
+        var k = t.getAttribute('data-k') === 'pdf' ? 'pdf' : 'video';
+        if (v.on && v.cfg && v.kind !== k) trackMediaOpen(v.cfg.id, k, v.source);
+        render(k);
+      });
     });
     root.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab' || !v.on) return;
@@ -258,10 +279,41 @@
     return v;
   }
 
-  function openViewer(guideId, kind, opener) {
+  /* Media Metrics: count each Support Central Knowledge Base article open, once per page load,
+     with the article id, title, and canonical Support Central URL. */
+  var kbTracked = false;
+  function cleanKbTitle(articleId) {
+    var h = document.querySelector('h1.article-title') || document.querySelector('article h1') || document.querySelector('h1');
+    var t = h && h.textContent ? h.textContent : (document.title || '');
+    t = String(t).replace(/\s+/g, ' ').trim();
+    t = t.replace(/\s+[\-|\u2013\u2014]\s+(Support Central|Liberty Tax.*)$/i, '').trim();
+    if (!t) t = 'Article ' + articleId;
+    return t.slice(0, 200);
+  }
+  function trackKbArticleView() {
+    try {
+      if (kbTracked) return;
+      if (!/(^|\.)supportcentral\.libertytax\.net$/i.test(location.hostname)) return;
+      var m = /\/hc\/[^\/]+\/articles\/(\d+)/.exec(location.pathname || '');
+      if (!m) return;
+      kbTracked = true;
+      var id = m[1];
+      var send = function () {
+        try {
+          var body = JSON.stringify({ kind: 'kb', article_id: id, title: cleanKbTitle(id), url: 'https://supportcentral.libertytax.net' + location.pathname });
+          if (navigator.sendBeacon && navigator.sendBeacon(MM_HIT, new Blob([body], { type: 'text/plain' }))) return;
+          if (window.fetch) fetch(MM_HIT, { method: 'POST', body: body, keepalive: true, mode: 'cors', headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+        } catch (_) {}
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', send, { once: true });
+      else send();
+    } catch (_) {}
+  }
+
+  function openViewer(guideId, kind, opener, source) {
     var cfg = GUIDES[guideId] || GUIDES['end-user'];
     if (!viewer) viewer = makeViewer();
-    viewer.show(cfg, kind, opener);
+    viewer.show(cfg, kind, opener, source);
   }
 
   function itemHTML(kind, id) {
@@ -400,7 +452,7 @@
       it.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        openViewer(it.getAttribute('data-g'), it.getAttribute('data-k'), btn);
+        openViewer(it.getAttribute('data-g'), it.getAttribute('data-k'), btn, 'sc-header');
       });
     });
     host.addEventListener('keydown', function (e) {
@@ -425,7 +477,7 @@
         var id = a.getAttribute('data-sc-qg-open') || 'end-user';
         var kind = a.getAttribute('data-sc-qg-kind') || (id === 'pdf' ? 'pdf' : 'video');
         if (id === 'video' || id === 'pdf') id = 'end-user';
-        openViewer(id, kind, a);
+        openViewer(id, kind, a, 'sc-loader');
       });
     });
   }
@@ -597,6 +649,17 @@ var STAGE_CSS = [
     ensureCardStyles();
     el.setAttribute('data-sc-qg-card', '1');
     el.innerHTML = cardHTML(g);
+    if (!el.getAttribute('data-mm-tracked')) {
+      el.setAttribute('data-mm-tracked', '1');
+      el.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.nodeType !== 1) t = t.parentNode;
+        var a = t && t.closest ? t.closest('a') : null;
+        if (!a || !el.contains(a)) return;
+        if (a.classList.contains('sc-qg-card-pdf')) trackMediaOpen(g.id, 'pdf', 'sc-article');
+        else if (a.classList.contains('sc-qg-card-watch') || a.classList.contains('sc-qg-card-callout')) trackMediaOpen(g.id, 'video', 'sc-article');
+      }, true);
+    }
   }
 
   function hasCalloutImage(el) {
@@ -765,7 +828,7 @@ var STAGE_CSS = [
       if (!it || !host.contains(it)) return;
       e.preventDefault();
       e.stopPropagation();
-      openViewer(it.getAttribute('data-g'), it.getAttribute('data-k'), btn || it);
+      openViewer(it.getAttribute('data-g'), it.getAttribute('data-k'), btn || it, 'sc-footer');
       host.classList.remove('open');
       if (btn) btn.setAttribute('aria-expanded', 'false');
       Array.prototype.forEach.call(host.querySelectorAll('.sc-qg-tray-btn'), function (b) { b.setAttribute('aria-expanded', 'false'); });
@@ -774,6 +837,7 @@ var STAGE_CSS = [
   }
 
   function init() {
+    trackKbArticleView();
     ensureFonts();
     ensureCardButtonStyles();
     var mount = findMount();
