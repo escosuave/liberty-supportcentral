@@ -33,8 +33,9 @@
       id: 'advisories', title: 'How Do I Use <em>Advisories &amp; Updates?</em>', plain: 'How Do I Use Advisories & Updates?', name: 'How Do I Use Advisories &amp; Updates?',
       videoDesc: '3:08 walkthrough', pdfDesc: '6-page illustrated guide',
       cardDesc: 'Find the Advisories and Updates panel, read the color-coded badges, and check alerts before you open a ticket.',
-      video: 'https://media.escosuave.com/advisories-and-updates-tour-v2.mp4',
-      pdf: HUB + '/guides/Advisories_and_Updates_Quick_Guide_v1.pdf', page: HUB + '/advisories/'
+      video: 'https://media.escosuave.com/advisories-and-updates-tour-v3.mp4',
+      captions: HUB + '/captions/advisories-and-updates-tour-v3.vtt',
+      pdf: HUB + '/guides/Advisories_and_Updates_Quick_Guide_v2.pdf', page: HUB + '/advisories/'
     },
     'drake-install': {
       id: 'drake-install', title: 'How Do I Install <em>Drake Desktop?</em>', plain: 'How Do I Install Drake Desktop?', name: 'How Do I Install Drake Desktop?',
