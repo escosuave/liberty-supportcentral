@@ -76,13 +76,14 @@ h1 em{color:var(--gold);font-style:italic}
 .others a:hover{border-color:var(--gold);background:rgba(200,153,58,.1)}
 .others small{display:block;color:var(--muted);margin-top:2px}
 .foot{background:#091226;border-top:1px solid var(--line);margin-top:auto}
-.foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:22px;padding-bottom:24px}
-.foot .sig{border-left:3px solid var(--gold);padding-left:14px}
-.foot .sig b{display:block;color:#fff;font-size:14.5px}
-.foot .sig span{display:block;color:var(--gold);font-size:13px}
-.foot .sig a{color:var(--gold2);font-size:13px;text-decoration:none}
-.foot .side{color:var(--muted);font-size:13px;text-align:right}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding-top:22px;padding-bottom:24px}
+.foot .side{color:var(--muted);font-size:13px;text-align:left}
 .foot .side a{color:var(--gold2);text-decoration:none;font-weight:700}
+.foot .sig{margin-left:auto;text-align:right}
+.foot .sig-dev{display:block;margin:0;white-space:nowrap;font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.15}
+.foot .sig-dev i{font-style:italic;font-size:14px;color:#E8C77A;opacity:.85;margin-right:6px;letter-spacing:.3px}
+.foot .sig-dev b{font-weight:400;font-style:italic;font-size:22px;letter-spacing:.2px;color:#C8993A;background:linear-gradient(100deg,#E8C77A 0%,#C8993A 55%,#E8C77A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.foot .sig-role{display:block;margin:4px 0 0;font-family:'DM Sans',system-ui,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:rgba(255,255,255,.86);text-align:right}
 @media (max-width:960px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
 @media (max-width:640px){
  .wrap{padding:0 16px}
@@ -90,6 +91,7 @@ h1 em{color:var(--gold);font-style:italic}
  .others .row{grid-template-columns:1fr}
  .hero{padding:36px 0 20px}
  .foot .side{text-align:left}
+ .foot .sig{margin-left:0;width:100%;text-align:right}
  .topnav{width:100%}
  .cover{max-width:300px}
  .hero-actions .btn{flex:1 1 100%}

@@ -1,0 +1,489 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:05.773
+Welcome to the Support Central Quick Guide:
+How Do I Install Electronic Signature Pads?
+
+2
+00:00:06.373 --> 00:00:11.059
+Your signature pad is how clients sign
+their tax documents electronically,
+
+3
+00:00:11.079 --> 00:00:14.034
+in Fusion Signature and in Drake Desktop.
+
+4
+00:00:14.054 --> 00:00:19.200
+When it is set up correctly, signing is
+quick and smooth for everyone in the office.
+
+5
+00:00:19.800 --> 00:00:24.722
+In this guide, we will identify your
+pad, install the Windows applications,
+
+6
+00:00:24.742 --> 00:00:29.059
+add the Chrome extension, test the
+pad, set it up in Drake and Fusion,
+
+7
+00:00:29.079 --> 00:00:30.794
+and fix the most common problems.
+
+8
+00:00:31.994 --> 00:00:37.113
+First, identify your pad. Turn it over
+and read the model number on the back.
+
+9
+00:00:37.133 --> 00:00:41.907
+The install steps depend on whether your
+pad is a standard model or a BSB model.
+
+10
+00:00:42.407 --> 00:00:48.919
+Liberty Tax primarily recommends
+the Topaz T-S460-HSB-R.
+
+11
+00:00:48.939 --> 00:00:53.270
+If the model number does not include
+BSB, follow the standard path.
+
+12
+00:00:53.770 --> 00:01:02.047
+If the model number includes BSB, such as
+the T-LBK460-BSB-R, follow the BSB path.
+
+13
+00:01:02.067 --> 00:01:06.032
+BSB pads use a different driver
+and connect through a COM port.
+
+14
+00:01:06.532 --> 00:01:11.294
+Order approved pads through iT1 Source,
+our preferred computer vendor.
+
+15
+00:01:11.314 --> 00:01:14.519
+You will need a Windows PC with Google Chrome,
+
+16
+00:01:14.539 --> 00:01:16.901
+and Administrator rights to install software.
+
+17
+00:01:17.401 --> 00:01:29.434
+One note for Drake Tax users: the Scriptel ScripTouch ST1526 defaults to EasyScript and
+must be switched to ProScript with the ScripTouch Toolbox before it works with Drake.
+
+18
+00:01:30.634 --> 00:01:37.744
+For a standard Topaz pad, download both files from
+the Support Central install article: SigPlus.exe,
+
+19
+00:01:37.764 --> 00:01:39.663
+and SigPlusExtLite_V3.exe.
+
+20
+00:01:40.163 --> 00:01:45.814
+Open your Downloads folder. Right-click
+sigplus.exe and choose Run as administrator.
+
+21
+00:01:45.834 --> 00:01:48.714
+Click Next through the
+screens, and when asked,
+
+22
+00:01:48.734 --> 00:01:51.219
+select your signature pad model and USB.
+
+23
+00:01:51.719 --> 00:01:53.431
+Agree to the license.
+
+24
+00:01:53.451 --> 00:01:57.642
+When asked about the desktop demo,
+choose No, then click Finish.
+
+25
+00:01:58.142 --> 00:02:03.960
+Next, right-click SigPlusExtLite_V3.exe
+and choose Run as administrator.
+
+26
+00:02:03.980 --> 00:02:06.748
+Click Next, then Yes, then Finish.
+
+27
+00:02:06.768 --> 00:02:10.797
+Always install SigPlus first,
+then SigPlusExtLite.
+
+28
+00:02:11.996 --> 00:02:20.621
+For a BSB pad, download SigPlusBSB.exe and
+SigPlusExtLite.exe from the BSB article on Support Central.
+
+29
+00:02:20.641 --> 00:02:24.695
+The most important rule: keep the pad
+unplugged during driver installation.
+
+30
+00:02:25.195 --> 00:02:29.366
+Right-click SigPlusBSB.exe
+and run as administrator.
+
+31
+00:02:29.386 --> 00:02:31.903
+Click Next and accept the license.
+
+32
+00:02:31.923 --> 00:02:34.166
+Select the model number printed
+on the back of your pad.
+
+33
+00:02:34.666 --> 00:02:39.614
+Click Advanced Settings, and make sure
+Search for BSB pad COM Port is checked.
+
+34
+00:02:39.634 --> 00:02:43.726
+Click OK. The correct COM port
+is highlighted automatically.
+
+35
+00:02:43.746 --> 00:02:45.170
+Click Next, then Install.
+
+36
+00:02:45.670 --> 00:02:50.530
+Then run SigPlusExtLite.exe as
+administrator, enter your pad information,
+
+37
+00:02:50.550 --> 00:02:56.493
+and if asked, enter Liberty as the user
+name and Liberty Tax Service as the company.
+
+38
+00:02:56.513 --> 00:02:58.786
+Finish the install, and now plug in the pad.
+
+39
+00:02:59.986 --> 00:03:04.789
+Next, add the Topaz SigPlusExtLite
+extension to Google Chrome.
+
+40
+00:03:04.809 --> 00:03:09.827
+Open the Chrome Web Store link from the
+Support Central article, click Add to Chrome,
+
+41
+00:03:09.847 --> 00:03:11.278
+then click Add extension.
+
+42
+00:03:11.778 --> 00:03:16.350
+Here is a key detail: Chrome
+extensions are profile-specific.
+
+43
+00:03:16.370 --> 00:03:19.550
+If your office uses more
+than one Chrome profile,
+
+44
+00:03:19.570 --> 00:03:22.635
+add the extension to each
+profile individually.
+
+45
+00:03:23.135 --> 00:03:27.662
+To check, click the three dots in the
+upper right of Chrome, select Extensions,
+
+46
+00:03:27.682 --> 00:03:33.677
+then Manage Extensions, and confirm Topaz
+SigPlusExtLite is installed and turned on.
+
+47
+00:03:34.877 --> 00:03:39.179
+Now test the pad. First, remove
+the blue screen protection film.
+
+48
+00:03:39.199 --> 00:03:42.551
+A new pad will not capture a
+signature through the film.
+
+49
+00:03:43.051 --> 00:03:47.004
+Open the Signature Pad Test
+Window in Chrome, click Sign,
+
+50
+00:03:47.024 --> 00:03:51.530
+and sign on the pad with the stylus.
+Your signature should appear on the page.
+
+51
+00:03:52.030 --> 00:03:54.208
+If the test page is unreachable,
+
+52
+00:03:54.228 --> 00:04:01.045
+go to C:\Windows\Sigplus and run
+DemoOCX.exe to test the pad locally.
+
+53
+00:04:01.065 --> 00:04:05.558
+Installation is verified when both
+installers finished without errors,
+
+54
+00:04:05.578 --> 00:04:08.418
+the extension is enabled,
+and your signature is captured.
+
+55
+00:04:09.618 --> 00:04:14.596
+To use the pad in Drake Desktop,
+go to Setup, Printing, E-Signature Setup.
+
+56
+00:04:14.616 --> 00:04:19.896
+Select a preparer, click Sign, sign on
+the pad in Preparer Signature Capture,
+
+57
+00:04:19.916 --> 00:04:20.787
+and click Save.
+
+58
+00:04:21.287 --> 00:04:26.286
+If the pad is not detected, click Setup
+in the capture dialog, open Sign Options,
+
+59
+00:04:26.306 --> 00:04:31.630
+and match Signature pad has LCD,
+Use USB, or Use COM port to your pad.
+
+60
+00:04:32.130 --> 00:04:37.230
+To e-sign, select the forms in View
+or Print mode and click the Sign icon.
+
+61
+00:04:37.250 --> 00:04:43.221
+Only forms allowed by the taxing authority
+can be e-signed, such as Form 8879.
+
+62
+00:04:43.721 --> 00:04:49.628
+To reset a preparer signature in Fusion,
+select your profile, choose Show profile,
+
+63
+00:04:49.648 --> 00:04:54.093
+click Edit under Signature, create
+the new signature, and select Sign.
+
+64
+00:04:55.293 --> 00:04:59.273
+Fusion Signature is Liberty
+Tax's e-signature tool.
+
+65
+00:04:59.293 --> 00:05:04.003
+It replaced DocuSign and supports
+signing in the office and remotely.
+
+66
+00:05:04.503 --> 00:05:10.165
+The first time, EROs and preparers open
+My Profile, scroll to User Signature,
+
+67
+00:05:10.185 --> 00:05:12.965
+and select the pencil
+icon to save a signature.
+
+68
+00:05:12.985 --> 00:05:16.401
+They also sign the Consent to
+Electronic Delivery Agreement.
+
+69
+00:05:16.901 --> 00:05:22.314
+Fusion Signature is used at three points:
+the electronic records consent,
+
+70
+00:05:22.334 --> 00:05:27.772
+the 7216 Use and Disclosure forms,
+and the return wrap-up documents.
+
+71
+00:05:28.272 --> 00:05:32.846
+In person, customers sign each
+document individually on the pad.
+
+72
+00:05:32.866 --> 00:05:35.088
+They cannot adopt a signature and drop it in.
+
+73
+00:05:35.588 --> 00:05:39.462
+Remote customers receive
+a link by email or text,
+
+74
+00:05:39.482 --> 00:05:42.650
+verify their identity
+with a multi-factor code,
+
+75
+00:05:42.670 --> 00:05:45.412
+and have 30 minutes to finish
+once they open the link.
+
+76
+00:05:45.432 --> 00:05:49.026
+Customers can also sign the
+wrap-up documents before the ERO.
+
+77
+00:05:49.526 --> 00:05:53.187
+Customers who prefer paper
+can use wet signatures.
+
+78
+00:05:53.207 --> 00:05:58.612
+Set the product type to Non-Financial Product,
+balance the invoice, print the forms,
+
+79
+00:05:58.632 --> 00:06:01.662
+then scan and upload the signed copies.
+
+80
+00:06:01.682 --> 00:06:05.024
+Customers outside the US
+must use wet signatures.
+
+81
+00:06:05.524 --> 00:06:08.654
+Documents are secured once all parties sign,
+
+82
+00:06:08.674 --> 00:06:12.567
+and Fusion Signature records
+each signer's IP address.
+
+83
+00:06:12.587 --> 00:06:16.615
+Find signed packages in Return
+Summary, under Signatures.
+
+84
+00:06:17.815 --> 00:06:22.699
+If the pad is not detected, try
+another USB port and restart the PC.
+
+85
+00:06:22.719 --> 00:06:24.649
+If no signature is captured,
+
+86
+00:06:24.669 --> 00:06:28.285
+remove the blue film and confirm
+the Chrome extension is enabled.
+
+87
+00:06:28.785 --> 00:06:31.622
+If the pad works in the
+test but not in Fusion,
+
+88
+00:06:31.642 --> 00:06:35.597
+confirm the extension is installed
+and enabled in that profile,
+
+89
+00:06:35.617 --> 00:06:39.759
+install the latest
+SigPlusExtLite_V3.exe, and reboot,
+
+90
+00:06:39.779 --> 00:06:42.829
+because a signature window may
+be stuck open in the background.
+
+91
+00:06:43.329 --> 00:06:48.530
+If you see the Topaz SigWeb Certificate
+Updater Expiration message, don't worry.
+
+92
+00:06:48.550 --> 00:06:51.543
+It is not malicious and
+does not affect signing.
+
+93
+00:06:51.563 --> 00:06:56.290
+To stop the pop-up, uninstall the SigWeb
+or certificate component in Windows.
+
+94
+00:06:56.790 --> 00:07:01.602
+In Drake, leave Use LCD unchecked
+unless your pad has an LCD,
+
+95
+00:07:01.622 --> 00:07:03.814
+use the COM port option when required,
+
+96
+00:07:03.834 --> 00:07:08.203
+and install .NET Framework 4.7
+or later if you see a .NET error.
+
+97
+00:07:09.403 --> 00:07:14.909
+To recap: identify your pad, install the
+Windows applications as administrator,
+
+98
+00:07:14.929 --> 00:07:18.734
+add the Chrome extension to
+every profile, test the pad,
+
+99
+00:07:18.754 --> 00:07:21.135
+and configure Drake and Fusion Signature.
+
+100
+00:07:21.635 --> 00:07:26.822
+If you need help, sign in at
+https://supportcentral.libertytax.net/ and submit a ticket,
+
+101
+00:07:26.842 --> 00:07:32.035
+or call Support at 1-800-515-8051.
+
+102
+00:07:32.535 --> 00:07:33.698
+Thank you for watching.
