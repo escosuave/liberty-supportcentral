@@ -10,6 +10,8 @@
   window.__scQuickGuidesV2 = true;
 
   var HUB = 'https://escosuave.github.io/liberty-supportcentral';
+  var CALLOUT_WEBP = 'https://media.escosuave.com/quick-guides-header-callout-v2.webp';
+  var CALLOUT_PNG = 'https://media.escosuave.com/quick-guides-header-callout-v2.png';
   var GUIDES = {
     'end-user': {
       id: 'end-user', title: 'How Do I Submit Support Tickets &amp; Access <em>KB Articles?</em>', plain: 'How Do I Submit Support Tickets & Access KB Articles?', name: 'How Do I Submit Support Tickets &amp; Access KB Articles?',
@@ -457,6 +459,7 @@
       '[data-sc-qg-card] .sc-qg-card-div{border:0;border-top:1px solid #C8993A;margin:0 0 12px}' +
       '[data-sc-qg-card] .sc-qg-card-tip{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#334155}' +
       '[data-sc-qg-card] .sc-qg-card-callout{display:block}' +
+      '[data-sc-qg-card] .sc-qg-card-callout picture{display:block}' +
       '[data-sc-qg-card] .sc-qg-card-callout img{display:block;width:100%;height:auto;border-radius:8px}';
     document.head.appendChild(s);
   }
@@ -472,7 +475,7 @@
       '</div>' +
       '<hr class="sc-qg-card-div">' +
       '<p class="sc-qg-card-tip">Tip: Watch the walkthrough, then download the Quick Guide PDF for the illustrated steps.</p>' +
-      '<a class="sc-qg-card-callout" href="' + g.page + '"><img src="' + HUB + '/assets/quick-guides-header-callout.png" alt="Open Quick Guides from the Support Central header"></a>';
+      '<a class="sc-qg-card-callout" href="' + g.page + '"><picture><source srcset="' + CALLOUT_WEBP + '" type="image/webp"><img src="' + CALLOUT_PNG + '" alt="Open Quick Guides from the Support Central header"></picture></a>';
   }
 
   function fillCard(el, g) {
@@ -482,16 +485,36 @@
     el.innerHTML = cardHTML(g);
   }
 
+  function hasCalloutImage(el) {
+    return !!(el.querySelector(
+      'img[src*="quick-guides-header-callout.png"],' +
+      'img[src*="quick-guides-header-callout-v2.webp"],' +
+      'img[src*="quick-guides-header-callout-v2.png"],' +
+      'img[srcset*="quick-guides-header-callout.png"],' +
+      'img[srcset*="quick-guides-header-callout-v2.webp"],' +
+      'img[srcset*="quick-guides-header-callout-v2.png"],' +
+      'source[srcset*="quick-guides-header-callout.png"],' +
+      'source[srcset*="quick-guides-header-callout-v2.webp"],' +
+      'source[srcset*="quick-guides-header-callout-v2.png"]'
+    ));
+  }
+
+  function isStaticCalloutNode(el) {
+    if (!el) return false;
+    if (el.querySelector('a[href*="escosuave.github.io/liberty-supportcentral/"]')) return true;
+    return hasCalloutImage(el);
+  }
+
   function findStaticCallout(body) {
     var divs = body.querySelectorAll('div');
     for (var i = 0; i < divs.length; i++) {
       var d = divs[i];
       if (d.getAttribute('data-sc-qg-card') === '1') continue;
-      if (!d.querySelector('a[href*="escosuave.github.io/liberty-supportcentral/"]')) continue;
+      if (!isStaticCalloutNode(d)) continue;
       var inner = d.querySelectorAll('div');
       var nested = false;
       for (var j = 0; j < inner.length; j++) {
-        if (inner[j].querySelector('a[href*="escosuave.github.io/liberty-supportcentral/"]')) {
+        if (isStaticCalloutNode(inner[j])) {
           nested = true;
           break;
         }
