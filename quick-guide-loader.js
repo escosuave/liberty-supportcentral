@@ -506,23 +506,33 @@
     return hasCalloutImage(el);
   }
 
+  function hasArticleContent(el) {
+    return !!(el.querySelector('h1, h2, h3, h4, ul, ol, table, .zd-summary-block, zd-summary-block'));
+  }
+
   function findStaticCallout(body) {
-    var divs = body.querySelectorAll('div');
-    for (var i = 0; i < divs.length; i++) {
-      var d = divs[i];
-      if (d.getAttribute('data-sc-qg-card') === '1') continue;
-      if (!isStaticCalloutNode(d)) continue;
-      var inner = d.querySelectorAll('div');
-      var nested = false;
-      for (var j = 0; j < inner.length; j++) {
-        if (isStaticCalloutNode(inner[j])) {
-          nested = true;
-          break;
-        }
-      }
-      if (!nested) return d;
+    var nodes = body.querySelectorAll('div, zd-html-block');
+    var first = null;
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (n.getAttribute('data-sc-qg-card') === '1') continue;
+      if (!isStaticCalloutNode(n)) continue;
+      if (hasArticleContent(n)) continue;
+      first = n;
+      break;
     }
-    return null;
+    if (!first) return null;
+    var cur = first;
+    while (cur.parentNode && cur.parentNode !== body && cur.parentNode.nodeType === 1) {
+      var p = cur.parentNode;
+      var tag = (p.tagName || '').toLowerCase();
+      if ((tag === 'div' || tag === 'zd-html-block') && !hasArticleContent(p)) {
+        cur = p;
+      } else {
+        break;
+      }
+    }
+    return cur;
   }
 
   function hydrateHooks() {
@@ -555,7 +565,7 @@
       existing.parentNode.replaceChild(card, existing);
       return;
     }
-    var summary = body.querySelector('.zd-summary-block');
+    var summary = body.querySelector('.zd-summary-block, zd-summary-block');
     if (summary && summary.parentNode === body) {
       if (summary.nextSibling) body.insertBefore(card, summary.nextSibling);
       else body.appendChild(card);
