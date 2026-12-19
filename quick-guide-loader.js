@@ -102,16 +102,9 @@
   var captionCache = {};
 
   function ensureFonts() {
-    var links = document.querySelectorAll('link[href*="fonts.googleapis.com"]');
-    for (var i = 0; i < links.length; i++) {
-      var h = links[i].getAttribute('href') || '';
-      if (h.indexOf('DM+Serif+Display') > -1 && h.indexOf('DM+Sans') > -1) return;
-    }
-    var l = document.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap';
-    l.setAttribute('data-sc-qg-fonts', '');
-    document.head.appendChild(l);
+    /* No-op since Dec 19, 2026 (Wave C2): the loader no longer injects a
+       Google Fonts stylesheet on Support Central pages. The CSS font stacks
+       fall back to system-ui, Segoe UI, sans-serif and Georgia, serif. */
   }
 
   /* Captions: the MP4 host does not send CORS headers, so a cross-origin <track> cannot load.
