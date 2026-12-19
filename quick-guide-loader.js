@@ -12,58 +12,81 @@
   var HUB = 'https://escosuave.github.io/liberty-supportcentral';
   var GUIDES = {
     'end-user': {
-      id: 'end-user', title: 'How Do I Use <em>Support Central?</em>', plain: 'How Do I Use Support Central?', name: 'How Do I Use Support Central?',
-      videoDesc: '6:33 walkthrough', pdfDesc: '14-page illustrated guide',
-      video: 'https://media.escosuave.com/support-central-end-user-tour-v3.mp4',
-      captions: HUB + '/captions/support-central-end-user-tour-v3.vtt',
+      id: 'end-user', title: 'How do I submit a support ticket and learn how to navigate <em>Support Central?</em>', plain: 'How do I submit a support ticket and learn how to navigate Support Central?', name: 'How do I submit a support ticket and learn how to navigate Support Central?',
+      videoDesc: '6:23 walkthrough', pdfDesc: '14-page illustrated guide',
+      cardDesc: 'Sign in, search the Knowledge Base, submit Tech Support and Tax Support tickets, and track them to resolution.',
+      video: 'https://media.escosuave.com/support-central-end-user-tour-v4.mp4',
+      captions: HUB + '/captions/support-central-end-user-tour-v4.vtt',
       pdf: HUB + '/guides/Support_Central_End_User_Quick_Guide_v3.pdf', page: HUB + '/end-user/'
     },
     'equipment': {
       id: 'equipment', title: 'What Are the <em>Equipment Requirements</em> for My Office?', plain: 'What Are the Equipment Requirements for My Office?', name: 'What Are the Equipment Requirements for My Office?',
-      videoDesc: '4:26 overview', pdfDesc: '7-page US &amp; Canada checklist',
-      video: 'https://media.escosuave.com/equipment-requirements-tour-v1.mp4',
-      captions: HUB + '/captions/equipment-requirements-tour-v1.vtt',
+      videoDesc: '4:21 overview', pdfDesc: '7-page US &amp; Canada checklist',
+      cardDesc: 'The standard tax office hardware stack for U.S. and Canada offices, and what not to buy.',
+      video: 'https://media.escosuave.com/equipment-requirements-tour-v2.mp4',
+      captions: HUB + '/captions/equipment-requirements-tour-v2.vtt',
       pdf: HUB + '/guides/Equipment_Requirements_Quick_Guide_v2.pdf', page: HUB + '/equipment/'
     },
     'advisories': {
       id: 'advisories', title: 'How Do I Use <em>Advisories &amp; Updates?</em>', plain: 'How Do I Use Advisories & Updates?', name: 'How Do I Use Advisories &amp; Updates?',
-      videoDesc: '3:17 walkthrough', pdfDesc: '6-page illustrated guide',
-      video: 'https://media.escosuave.com/advisories-and-updates-tour-v1.mp4',
+      videoDesc: '3:08 walkthrough', pdfDesc: '6-page illustrated guide',
+      cardDesc: 'Find the Advisories and Updates panel, read the color-coded badges, and check alerts before you open a ticket.',
+      video: 'https://media.escosuave.com/advisories-and-updates-tour-v2.mp4',
       pdf: HUB + '/guides/Advisories_and_Updates_Quick_Guide_v1.pdf', page: HUB + '/advisories/'
     },
     'drake-install': {
       id: 'drake-install', title: 'How Do I Install <em>Drake Desktop?</em>', plain: 'How Do I Install Drake Desktop?', name: 'How Do I Install Drake Desktop?',
-      videoDesc: '9:20 walkthrough', pdfDesc: '14-page illustrated guide',
-      video: 'https://media.escosuave.com/drake-desktop-install-tour-v1.mp4',
-      captions: HUB + '/captions/drake-desktop-install-tour-v1.vtt',
+      videoDesc: '9:11 walkthrough', pdfDesc: '14-page illustrated guide',
+      cardDesc: 'Find your Drake account numbers, download the official Liberty installer, and set up Drake for a standalone or networked office.',
+      video: 'https://media.escosuave.com/drake-desktop-install-tour-v2.mp4',
+      captions: HUB + '/captions/drake-desktop-install-tour-v2.vtt',
       pdf: HUB + '/guides/Drake_Desktop_Install_Quick_Guide_v1.pdf', page: HUB + '/drake-install/'
     },
     'tech-audit': {
       id: 'tech-audit', title: 'How Do I Request a <em>Tech Audit?</em>', plain: 'How Do I Request a Tech Audit?', name: 'How Do I Request a Tech Audit?',
-      videoDesc: '4:06 walkthrough', pdfDesc: '8-page illustrated guide',
-      video: 'https://media.escosuave.com/tech-audit-tour-v1.mp4',
-      captions: HUB + '/captions/tech-audit-tour-v1.vtt',
+      videoDesc: '3:57 walkthrough', pdfDesc: '8-page illustrated guide',
+      cardDesc: 'See why an annual Tech Audit matters, compare a Self-Audit with a Guided Tech Audit, and know what to expect.',
+      video: 'https://media.escosuave.com/tech-audit-tour-v2.mp4',
+      captions: HUB + '/captions/tech-audit-tour-v2.vtt',
       pdf: HUB + '/guides/Tech_Audit_Quick_Guide_v1.pdf', page: HUB + '/tech-audit/'
     },
     'esign-pads': {
       id: 'esign-pads', title: 'How Do I Install <em>Electronic Signature Pads?</em>', plain: 'How Do I Install Electronic Signature Pads?', name: 'How Do I Install Electronic Signature Pads?',
-      videoDesc: '7:43 walkthrough', pdfDesc: '11-page illustrated guide',
-      video: 'https://media.escosuave.com/electronic-signature-pads-tour-v1.mp4',
-      captions: HUB + '/captions/electronic-signature-pads-tour-v1.vtt',
+      videoDesc: '7:34 walkthrough', pdfDesc: '11-page illustrated guide',
+      cardDesc: 'Install Standard HSB and BSB Topaz signature pads, add the Chrome extension, and test the pad before you use it.',
+      video: 'https://media.escosuave.com/electronic-signature-pads-tour-v2.mp4',
+      captions: HUB + '/captions/electronic-signature-pads-tour-v2.vtt',
       pdf: HUB + '/guides/Electronic_Signature_Pads_Quick_Guide_v1.pdf', page: HUB + '/esign-pads/'
+    },
+    'remote-access': {
+      id: 'remote-access', title: 'How Do I Grant <em>Remote Access</em> to Support Agents?', plain: 'How Do I Grant Remote Access to Support Agents?', name: 'How Do I Grant Remote Access to Support Agents?',
+      videoDesc: '4:45 walkthrough', pdfDesc: '8-page illustrated guide',
+      cardDesc: 'Download Support Central Remote, share your 9-digit session code, and close the window when the agent is done.',
+      video: 'https://media.escosuave.com/remote-access-tour-v1.mp4',
+      captions: HUB + '/captions/remote-access-tour-v1.vtt',
+      pdf: HUB + '/guides/Remote_Access_Quick_Guide_v1.pdf', page: HUB + '/remote-access/'
     },
     'agent': {
       id: 'agent', title: 'Agent <em>Experience</em>', plain: 'Agent Experience', name: 'Support Central Agent Experience',
-      videoDesc: '5:51 Agent Workspace tour', pdfDesc: '10-page Agent Workspace guide',
-      video: 'https://media.escosuave.com/support-central-agent-tour-v1.mp4',
-      captions: HUB + '/captions/support-central-agent-tour-v1.vtt',
+      videoDesc: '5:48 Agent Workspace tour', pdfDesc: '10-page Agent Workspace guide',
+      cardDesc: 'Find your work in the Agent Workspace, request a Support Central license, and handle tickets the Liberty way.',
+      video: 'https://media.escosuave.com/support-central-agent-tour-v2.mp4',
+      captions: HUB + '/captions/support-central-agent-tour-v2.vtt',
       pdf: HUB + '/guides/Support_Central_Agent_Quick_Guide_v1.pdf', page: HUB + '/agent/'
     }
   };
   var SECTIONS = [
-    { label: 'End User', ids: ['end-user', 'equipment', 'advisories', 'drake-install', 'tech-audit', 'esign-pads'] },
+    { label: 'End User', ids: ['end-user', 'equipment', 'advisories', 'drake-install', 'tech-audit', 'esign-pads', 'remote-access'] },
     { label: 'Agent Experience', ids: ['agent'] }
   ];
+  var ARTICLE_GUIDES = {
+    '360059750513': 'end-user',
+    '360058345973': 'equipment',
+    '36789130948887': 'drake-install',
+    '360058193954': 'tech-audit',
+    '360057493593': 'esign-pads',
+    '1500000073102': 'remote-access'
+  };
 
   var IQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>';
   var ICH = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
@@ -403,6 +426,115 @@
     });
   }
 
+  function ensureCardStyles() {
+    if (document.getElementById('sc-qg-card-css')) return;
+    var s = document.createElement('style');
+    s.id = 'sc-qg-card-css';
+    s.textContent =
+      '[data-sc-qg-card]{box-sizing:border-box;background:#F8FAFC;border:1px solid #C8993A;border-left:5px solid #0D1B35;border-radius:10px;padding:18px 20px;margin:18px 0;color:#0D1B35;font-family:"DM Sans",system-ui,sans-serif}' +
+      '[data-sc-qg-card] .sc-qg-card-eye{display:block;margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#C8993A}' +
+      '[data-sc-qg-card] .sc-qg-card-title{display:block;margin:0 0 8px;font-family:"DM Serif Display",Georgia,serif;font-size:22px;line-height:1.2;color:#0D1B35}' +
+      '[data-sc-qg-card] .sc-qg-card-desc{margin:0 0 14px;font-size:15px;line-height:1.45;color:#334155}' +
+      '[data-sc-qg-card] .sc-qg-card-acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}' +
+      '[data-sc-qg-card] .sc-qg-card-acts a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none}' +
+      '[data-sc-qg-card] .sc-qg-card-watch{background:#0D1B35;color:#fff;border:1.5px solid #0D1B35}' +
+      '[data-sc-qg-card] .sc-qg-card-pdf{background:#fff;color:#0D1B35;border:1.5px solid #0D1B35}' +
+      '[data-sc-qg-card] .sc-qg-card-hub{background:#fff;color:#0D1B35;border:1.5px solid #C8993A}' +
+      '[data-sc-qg-card] .sc-qg-card-div{border:0;border-top:1px solid #C8993A;margin:0 0 12px}' +
+      '[data-sc-qg-card] .sc-qg-card-tip{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#334155}' +
+      '[data-sc-qg-card] .sc-qg-card-callout{display:block}' +
+      '[data-sc-qg-card] .sc-qg-card-callout img{display:block;width:100%;height:auto;border-radius:8px}';
+    document.head.appendChild(s);
+  }
+
+  function cardHTML(g) {
+    return '<span class="sc-qg-card-eye">Support Central Quick Guide &amp; Video Walkthrough</span>' +
+      '<strong class="sc-qg-card-title">' + g.plain + '</strong>' +
+      '<p class="sc-qg-card-desc">' + (g.cardDesc || '') + '</p>' +
+      '<div class="sc-qg-card-acts">' +
+      '<a class="sc-qg-card-watch" href="' + g.page + '">Watch Interactive Walkthrough</a>' +
+      '<a class="sc-qg-card-pdf" href="' + g.pdf + '" download>Download Quick Guide PDF</a>' +
+      '<a class="sc-qg-card-hub" href="' + HUB + '/">Browse All Quick Guides</a>' +
+      '</div>' +
+      '<hr class="sc-qg-card-div">' +
+      '<p class="sc-qg-card-tip">Tip: Watch the walkthrough, then download the Quick Guide PDF for the illustrated steps.</p>' +
+      '<a class="sc-qg-card-callout" href="' + g.page + '"><img src="' + HUB + '/assets/quick-guides-header-callout.png" alt="Open Quick Guides from the Support Central header"></a>';
+  }
+
+  function fillCard(el, g) {
+    if (!el || !g) return;
+    ensureCardStyles();
+    el.setAttribute('data-sc-qg-card', '1');
+    el.innerHTML = cardHTML(g);
+  }
+
+  function findStaticCallout(body) {
+    var divs = body.querySelectorAll('div');
+    for (var i = 0; i < divs.length; i++) {
+      var d = divs[i];
+      if (d.getAttribute('data-sc-qg-card') === '1') continue;
+      if (!d.querySelector('a[href*="escosuave.github.io/liberty-supportcentral/"]')) continue;
+      var inner = d.querySelectorAll('div');
+      var nested = false;
+      for (var j = 0; j < inner.length; j++) {
+        if (inner[j].querySelector('a[href*="escosuave.github.io/liberty-supportcentral/"]')) {
+          nested = true;
+          break;
+        }
+      }
+      if (!nested) return d;
+    }
+    return null;
+  }
+
+  function hydrateHooks() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sc-quick-guide]'), function (hook) {
+      if (hook.getAttribute('data-sc-qg-card') === '1') return;
+      var id = (hook.getAttribute('data-sc-quick-guide') || '').trim();
+      var g = GUIDES[id];
+      if (!g) {
+        var m = (window.location.pathname || '').match(/\/hc\/[^/]+\/articles\/(\d+)/);
+        if (m) g = GUIDES[ARTICLE_GUIDES[m[1]]];
+      }
+      if (g) fillCard(hook, g);
+    });
+  }
+
+  function injectArticleCard() {
+    var path = window.location.pathname || '';
+    var m = path.match(/\/hc\/[^/]+\/articles\/(\d+)/);
+    if (!m) return;
+    var slug = ARTICLE_GUIDES[m[1]];
+    var g = slug ? GUIDES[slug] : null;
+    if (!g) return;
+    var body = document.querySelector('.article-body');
+    if (!body) return;
+    if (body.querySelector('[data-sc-qg-card="1"]')) return;
+    var card = document.createElement('div');
+    fillCard(card, g);
+    var existing = findStaticCallout(body);
+    if (existing && existing.parentNode) {
+      existing.parentNode.replaceChild(card, existing);
+      return;
+    }
+    var summary = body.querySelector('.zd-summary-block');
+    if (summary && summary.parentNode === body) {
+      if (summary.nextSibling) body.insertBefore(card, summary.nextSibling);
+      else body.appendChild(card);
+    } else if (summary) {
+      summary.parentNode.insertBefore(card, summary.nextSibling);
+    } else if (body.firstChild) {
+      body.insertBefore(card, body.firstChild);
+    } else {
+      body.appendChild(card);
+    }
+  }
+
+  function initArticleCards() {
+    hydrateHooks();
+    injectArticleCard();
+  }
+
   function init() {
     ensureFonts();
     var mount = findMount();
@@ -412,6 +544,7 @@
       buildMenu(mount);
     }
     wireMobileLinks();
+    initArticleCards();
   }
   window.SCQuickGuides = { open: openViewer };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -1,0 +1,317 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:06.023
+Welcome to the Support Central Quick Guide:
+How Do I Grant Remote Access to Support Agents?
+
+2
+00:00:06.623 --> 00:00:10.730
+Support Central Remote,
+powered by Splashtop SOS,
+
+3
+00:00:10.750 --> 00:00:16.518
+lets a Liberty Tax Support agent temporarily see and
+control your office computer while you work together.
+
+4
+00:00:17.118 --> 00:00:22.325
+In this guide, we will cover why remote
+access helps, how it stays secure,
+
+5
+00:00:22.345 --> 00:00:26.236
+and how to download the app, run it,
+and share your 9-digit session code.
+
+6
+00:00:27.436 --> 00:00:29.271
+Why grant remote access?
+
+7
+00:00:29.291 --> 00:00:33.746
+When an agent can see exactly what
+you see, problems get solved faster,
+
+8
+00:00:33.766 --> 00:00:36.726
+with less back and forth and
+less guesswork over the phone.
+
+9
+00:00:37.226 --> 00:00:41.473
+It speeds up troubleshooting, because
+the agent sees your exact screen,
+
+10
+00:00:41.493 --> 00:00:45.667
+error messages, and settings, and
+can diagnose the issue live with you.
+
+11
+00:00:46.167 --> 00:00:51.116
+It helps with configuration, such as
+Drake Desktop, signature pads, printers,
+
+12
+00:00:51.136 --> 00:00:54.597
+and browsers, and the agent can
+show you each step as it happens.
+
+13
+00:00:55.097 --> 00:00:57.346
+And it helps prepare your
+office for the season,
+
+14
+00:00:57.366 --> 00:01:00.501
+so workstations are set up
+and ready to serve customers.
+
+15
+00:01:01.701 --> 00:01:03.048
+Now, how is it secure?
+
+16
+00:01:03.068 --> 00:01:09.642
+Every session is protected with
+TLS 1.2 and 256-bit AES encryption.
+
+17
+00:01:10.142 --> 00:01:13.946
+Splashtop SOS runs as a temporary process.
+
+18
+00:01:13.966 --> 00:01:17.202
+There is nothing to install,
+and it is gone once you close it.
+
+19
+00:01:17.702 --> 00:01:20.914
+The app shows a unique 9-digit session code,
+
+20
+00:01:20.934 --> 00:01:24.701
+and a new code is generated
+each time the app is launched.
+
+21
+00:01:24.721 --> 00:01:27.157
+Only someone you give the code to can connect.
+
+22
+00:01:27.657 --> 00:01:29.614
+There is no unattended access.
+
+23
+00:01:29.634 --> 00:01:34.703
+An agent cannot connect unless you are running
+the app and provide the session code yourself.
+
+24
+00:01:35.203 --> 00:01:36.484
+You stay in control.
+
+25
+00:01:36.504 --> 00:01:39.847
+You can see the notification that
+says your desktop is being shared,
+
+26
+00:01:39.867 --> 00:01:45.619
+watch the cursor move, and close the window at
+any time to disconnect the agent immediately.
+
+27
+00:01:46.119 --> 00:01:54.200
+Splashtop also reports SOC 2 Type 2
+compliance, ISO 27001 certification,
+
+28
+00:01:54.220 --> 00:01:55.914
+and GDPR compliance.
+
+29
+00:01:57.114 --> 00:02:00.080
+Phase 1: launch Support Central Remote.
+
+30
+00:02:00.100 --> 00:02:05.605
+Step 1: open your web browser and
+go to https://lib.tax/3BouQIn.
+
+31
+00:02:05.625 --> 00:02:10.643
+You can also click Launch Support
+Central Remote, or Open the Tool,
+
+32
+00:02:10.663 --> 00:02:12.004
+in the Support Central article.
+
+33
+00:02:12.504 --> 00:02:17.235
+Step 2: locate the downloaded
+file named SplashtopSOS.exe,
+
+34
+00:02:17.255 --> 00:02:21.400
+usually in your Downloads folder
+or the browser's download bar.
+
+35
+00:02:21.900 --> 00:02:26.125
+Step 3: double-click
+SplashtopSOS.exe to run it.
+
+36
+00:02:26.145 --> 00:02:28.313
+You do not need to install anything.
+
+37
+00:02:28.813 --> 00:02:32.360
+If your browser asks whether
+to keep or open the file,
+
+38
+00:02:32.380 --> 00:02:37.029
+or Windows asks for permission, confirm
+with your Support agent before continuing.
+
+39
+00:02:38.229 --> 00:02:40.698
+Phase 2: connect with your agent.
+
+40
+00:02:40.718 --> 00:02:49.313
+Step 4: wait for the application window to display your unique
+9-digit session code in the center of the Splashtop SOS window.
+
+41
+00:02:49.813 --> 00:02:58.457
+Step 5: provide this code to your Support
+agent over the phone at 1-800-515-8051,
+
+42
+00:02:58.477 --> 00:03:02.305
+or in your Support Central ticket chat at
+https://supportcentral.libertytax.net/.
+
+43
+00:03:02.805 --> 00:03:08.536
+Read the digits slowly, in three groups
+of three, or type the code in ticket chat.
+
+44
+00:03:08.556 --> 00:03:11.113
+Keep the window open while the agent connects.
+
+45
+00:03:12.313 --> 00:03:14.173
+To confirm the session started,
+
+46
+00:03:14.193 --> 00:03:18.048
+look for a small notification at the
+bottom-right of your screen stating,
+
+47
+00:03:18.068 --> 00:03:20.298
+your desktop is being shared.
+
+48
+00:03:20.318 --> 00:03:24.012
+You will also see your mouse
+cursor moving as the agent works.
+
+49
+00:03:24.512 --> 00:03:27.411
+If the app runs under a
+standard Windows account,
+
+50
+00:03:27.431 --> 00:03:30.286
+the agent may not see administrator prompts.
+
+51
+00:03:30.306 --> 00:03:34.970
+If a step needs administrator rights,
+your agent may ask you to approve a prompt.
+
+52
+00:03:35.470 --> 00:03:39.319
+When the work is done,
+close the Splashtop SOS window.
+
+53
+00:03:39.339 --> 00:03:42.182
+The agent is disconnected immediately.
+
+54
+00:03:42.202 --> 00:03:45.893
+If you reconnect later, run the
+app again and share the new code.
+
+55
+00:03:47.093 --> 00:03:48.702
+A few best practices.
+
+56
+00:03:48.722 --> 00:03:53.402
+Only share your session code with a Liberty
+Tax Support agent you are already working with.
+
+57
+00:03:53.422 --> 00:03:57.250
+Never share it with an unexpected
+caller who claims to be Support.
+
+58
+00:03:57.750 --> 00:04:02.006
+Download only from the official
+link or the Support Central article,
+
+59
+00:04:02.026 --> 00:04:04.407
+and stay at the computer
+until the session ends.
+
+60
+00:04:04.907 --> 00:04:09.105
+If the download does not start,
+paste the link into the address bar.
+
+61
+00:04:09.125 --> 00:04:13.318
+If no code appears, check your internet
+connection and run the app again.
+
+62
+00:04:13.338 --> 00:04:16.031
+If the session disconnects,
+share the fresh code.
+
+63
+00:04:17.231 --> 00:04:22.546
+To recap: download Support Central
+Remote, launch Splashtop SOS,
+
+64
+00:04:22.566 --> 00:04:26.908
+share your 9-digit code, verify
+that your desktop is being shared,
+
+65
+00:04:26.928 --> 00:04:28.647
+and close the window when you are done.
+
+66
+00:04:29.147 --> 00:04:34.484
+If you need help, sign in at
+https://supportcentral.libertytax.net/ and submit a ticket,
+
+67
+00:04:34.504 --> 00:04:40.861
+or call Support at 1-800-515-8051.
+Thank you for watching.
