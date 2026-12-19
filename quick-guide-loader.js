@@ -724,6 +724,55 @@ var STAGE_CSS = [
     upgradeStandaloneCalloutImages();
   }
 
+  /* Footer Torch popup (#sc-sf-qg) in the Support Central footer is static theme HTML.
+     Rebuild its Video and PDF trays from the same SECTIONS and GUIDES data as the header menu,
+     so the footer can never fall out of sync when a guide is added or updated. */
+  function footerItemHTML(kind, id) {
+    var g = GUIDES[id];
+    if (!g) return '';
+    return '<li><a class="sc-qg-item" href="' + g.page + '" target="_blank" rel="noopener noreferrer" data-g="' + id + '" data-k="' + kind + '">' +
+      '<span class="sc-qg-item-ic" aria-hidden="true">' + (kind === 'pdf' ? IPDFI : IVIDI) + '</span>' +
+      '<span class="es-txt"><span class="sc-qg-item-name">' + g.name + '</span><span class="sc-qg-item-desc">' + (kind === 'pdf' ? g.pdfDesc : g.videoDesc) + '</span></span>' +
+      '<span class="sc-qg-item-go" aria-hidden="true">' + GO + '</span>' +
+      '</a></li>';
+  }
+  function footerTrayHTML(kind) {
+    var inner = '';
+    SECTIONS.forEach(function (s) {
+      inner += '<div class="sc-qg-sec"><span>' + s.label + '</span><i aria-hidden="true"></i></div><ul class="sc-qg-items">';
+      s.ids.forEach(function (id) { inner += footerItemHTML(kind, id); });
+      inner += '</ul>';
+    });
+    return inner;
+  }
+  function syncFooterMenu() {
+    var host = document.getElementById('sc-sf-qg');
+    if (!host || host.getAttribute('data-sc-sf-synced') === '1') return;
+    var vIn = host.querySelector('#sc-sf-tray-video .sc-qg-tray-in');
+    var pIn = host.querySelector('#sc-sf-tray-pdf .sc-qg-tray-in');
+    if (!vIn && !pIn) return;
+    if (vIn) vIn.innerHTML = footerTrayHTML('video');
+    if (pIn) pIn.innerHTML = footerTrayHTML('pdf');
+    host.setAttribute('data-sc-sf-synced', '1');
+    var btn = host.querySelector('.sc-sf-torch');
+    /* Capture phase, so this runs before any per-item handler the footer script bound
+       (whether that script ran before or after this loader) and before the link default. */
+    host.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      var t = e.target;
+      if (t && t.nodeType !== 1) t = t.parentNode;
+      var it = t && t.closest ? t.closest('.sc-qg-item') : null;
+      if (!it || !host.contains(it)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openViewer(it.getAttribute('data-g'), it.getAttribute('data-k'), btn || it);
+      host.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      Array.prototype.forEach.call(host.querySelectorAll('.sc-qg-tray-btn'), function (b) { b.setAttribute('aria-expanded', 'false'); });
+      Array.prototype.forEach.call(host.querySelectorAll('.sc-qg-tray'), function (tr) { tr.classList.remove('expanded'); });
+    }, true);
+  }
+
   function init() {
     ensureFonts();
     ensureCardButtonStyles();
@@ -735,6 +784,7 @@ var STAGE_CSS = [
     }
     wireMobileLinks();
     initArticleCards();
+    syncFooterMenu();
   }
   window.SCQuickGuides = { open: openViewer };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
