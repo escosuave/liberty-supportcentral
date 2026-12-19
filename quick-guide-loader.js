@@ -72,8 +72,8 @@
       id: 'agent', title: 'Support Central Agent Experience', plain: 'Support Central Agent Experience', name: 'Support Central Agent Experience',
       videoDesc: '5:48 Agent Workspace tour', pdfDesc: '10-page Agent Workspace guide',
       cardDesc: 'Find your work in the Agent Workspace, request a Support Central license, and handle tickets the Liberty way.',
-      video: 'https://media.escosuave.com/support-central-agent-tour-v2.mp4',
-      captions: HUB + '/captions/support-central-agent-tour-v2.vtt',
+      video: 'https://media.escosuave.com/support-central-agent-tour-v3.mp4',
+      captions: HUB + '/captions/support-central-agent-tour-v3.vtt',
       pdf: HUB + '/guides/Support_Central_Agent_Quick_Guide_v1.pdf', page: HUB + '/agent/'
     }
   };

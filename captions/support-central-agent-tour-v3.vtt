@@ -1,0 +1,416 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:04.636
+Welcome to the Agent Experience
+side of Support Central.
+
+2
+00:00:05.086 --> 00:00:10.301
+This is the Agent Workspace, where every
+ticket, call, and answer comes together.
+
+3
+00:00:10.801 --> 00:00:15.254
+Before you sign in for the first time,
+if you do not have an agent license yet,
+
+4
+00:00:15.274 --> 00:00:16.904
+request one in MyStore.
+
+5
+00:00:16.924 --> 00:00:22.674
+Go to mystore.libertytax.net, and sign in
+with your Office 365 email and password.
+
+6
+00:00:23.274 --> 00:00:28.209
+Then select the Support Central License
+card, fill in all applicable information,
+
+7
+00:00:28.229 --> 00:00:29.560
+and submit your request.
+
+8
+00:00:30.110 --> 00:00:32.248
+That kicks off an approval workflow.
+
+9
+00:00:32.268 --> 00:00:36.810
+Once your manager and the IT team
+approve it, your license is provisioned,
+
+10
+00:00:36.830 --> 00:00:38.812
+so you can access the Agent Support View.
+
+11
+00:00:39.512 --> 00:00:41.161
+Once your license is approved,
+
+12
+00:00:41.181 --> 00:00:45.786
+go to supportcentral.libertytax.net
+and sign in through Liberty Tax SSO.
+
+13
+00:00:45.806 --> 00:00:49.836
+Choose Corporate and Area Developer Users,
+
+14
+00:00:49.856 --> 00:00:54.200
+and use your Office 365 libtax.com address.
+
+15
+00:00:54.750 --> 00:00:59.497
+You land on Agent Home, with your work tabs
+across the top and your stats on the right.
+
+16
+00:00:59.997 --> 00:01:06.505
+The left navigation holds Home, Views,
+Customers, Agent Alerts, and VOC Patterns.
+
+17
+00:01:06.955 --> 00:01:12.357
+The top bar holds Add, Search,
+the Voice phone icon, Notifications,
+
+18
+00:01:12.377 --> 00:01:13.470
+and the Quick Guide button.
+
+19
+00:01:14.370 --> 00:01:18.092
+Your queues live in Views. Open
+Views from the left navigation.
+
+20
+00:01:18.542 --> 00:01:21.201
+US Tech Support is the regular queue.
+
+21
+00:01:21.221 --> 00:01:25.038
+Work it oldest first,
+and watch the SLA column.
+
+22
+00:01:25.058 --> 00:01:28.088
+SLA stands for Service Level Agreement,
+
+23
+00:01:28.108 --> 00:01:33.051
+our promised response and resolution
+clock to every Liberty Tax office,
+
+24
+00:01:33.071 --> 00:01:40.601
+so urgent tax-season issues never sit unanswered and franchisees
+know Support has their back on a predictable timeline.
+
+25
+00:01:40.621 --> 00:01:44.414
+A yellow N means New, and a red O means Open.
+
+26
+00:01:44.914 --> 00:01:48.601
+Open the next unassigned ticket
+straight from the queue list.
+
+27
+00:01:48.621 --> 00:01:51.266
+Click its subject, and
+the ticket opens for you.
+
+28
+00:01:51.766 --> 00:01:57.527
+Claim it before you start. In Assignee,
+click take it, or apply the Take it Macro,
+
+29
+00:01:57.547 --> 00:01:59.141
+and the ticket is assigned to you.
+
+30
+00:01:59.691 --> 00:02:03.705
+Take ownership early, fix the
+subject, and submit as Open.
+
+31
+00:02:04.205 --> 00:02:07.477
+Then set the dropdown beside
+Submit to Stay on ticket,
+
+32
+00:02:07.497 --> 00:02:09.998
+so the ticket stays open after you submit.
+
+33
+00:02:10.898 --> 00:02:13.400
+The left panel is the ticket record card.
+
+34
+00:02:13.420 --> 00:02:15.881
+Read it top to bottom before your first reply.
+
+35
+00:02:16.331 --> 00:02:20.270
+Write the Subject as one full
+sentence that describes the problem.
+
+36
+00:02:20.290 --> 00:02:23.297
+Never leave a phone number
+or one or two words.
+
+37
+00:02:23.797 --> 00:02:27.383
+A full sentence helps the AI
+suggest the right articles.
+
+38
+00:02:27.403 --> 00:02:28.724
+A phone number finds nothing.
+
+39
+00:02:29.274 --> 00:02:35.824
+An asterisk marks a required field:
+Requester, Assignee, and TS US Topics.
+
+40
+00:02:36.324 --> 00:02:39.506
+For Requester, type the five
+digit office number, 70491,
+
+41
+00:02:39.526 --> 00:02:43.537
+then pick the right person from that office.
+
+42
+00:02:44.087 --> 00:02:46.097
+Check Entity and Office.
+
+43
+00:02:46.117 --> 00:02:54.043
+Entity is four digits, 9001,
+and Office is five digits, 70491.
+
+44
+00:02:54.543 --> 00:02:58.192
+On Financial Products tickets,
+also check the Taxpayer Name,
+
+45
+00:02:58.212 --> 00:03:02.443
+the last four of the SSN, and
+the Tax Year before you answer.
+
+46
+00:03:03.343 --> 00:03:05.429
+The composer has two voices,
+
+47
+00:03:05.449 --> 00:03:07.766
+and the background color tells
+you which one you are using.
+
+48
+00:03:08.216 --> 00:03:11.873
+It opens in Internal note mode,
+with an amber background.
+
+49
+00:03:11.893 --> 00:03:15.654
+Amber is for the team only,
+and it never reaches the office.
+
+50
+00:03:16.154 --> 00:03:19.357
+Click Public reply, and
+the background turns white.
+
+51
+00:03:19.377 --> 00:03:23.484
+White means the requester sees it,
+by email and in their help center.
+
+52
+00:03:24.034 --> 00:03:27.495
+The status tells the truth.
+Open means you are working it.
+
+53
+00:03:27.515 --> 00:03:29.571
+Pending means you are
+waiting on the requester.
+
+54
+00:03:30.071 --> 00:03:32.508
+On-hold means you are waiting on another team,
+
+55
+00:03:32.528 --> 00:03:37.282
+and only when a shift lead or Tier
+2 directs it. Solved means resolved.
+
+56
+00:03:37.782 --> 00:03:39.817
+When you solve a franchise ticket,
+
+57
+00:03:39.837 --> 00:03:43.248
+include the satisfaction rating
+section placeholder in your reply.
+
+58
+00:03:43.748 --> 00:03:47.782
+Pause before Submit, check
+amber versus white, then submit.
+
+59
+00:03:47.802 --> 00:03:49.811
+Notes cannot be edited after Submit.
+
+60
+00:03:50.711 --> 00:03:54.350
+The right sidebar answers one
+question: who am I talking to?
+
+61
+00:03:54.800 --> 00:03:59.162
+Customer context shows the phone
+number, the requester's local time,
+
+62
+00:03:59.182 --> 00:04:02.695
+and notes on the requester.
+Check local time before you call.
+
+63
+00:04:03.195 --> 00:04:07.012
+Interaction history lists
+earlier tickets and calls.
+
+64
+00:04:07.032 --> 00:04:10.420
+If this is their third ticket on
+the same problem, sound like it.
+
+65
+00:04:10.920 --> 00:04:15.499
+Knowledge suggests articles, and
+Apps holds Show Related Tickets.
+
+66
+00:04:16.049 --> 00:04:17.674
+Now the AI tools.
+
+67
+00:04:17.694 --> 00:04:22.421
+Write your reply first, then open
+Enhance writing in the composer toolbar.
+
+68
+00:04:22.921 --> 00:04:26.282
+Choose Make more friendly,
+and watch the draft tighten.
+
+69
+00:04:26.302 --> 00:04:28.945
+The facts stay put, and
+the wording gets warmer.
+
+70
+00:04:29.495 --> 00:04:32.888
+In the conversation header,
+click View ticket summary.
+
+71
+00:04:32.908 --> 00:04:35.743
+It is the fastest way to
+catch up on a long thread.
+
+72
+00:04:36.243 --> 00:04:41.951
+Under every call, the Voice copilot call summary
+gives you a bulleted brief of what the call covered.
+
+73
+00:04:42.851 --> 00:04:47.479
+At the start of your shift, open the Voice
+dialer from the phone icon in the top bar,
+
+74
+00:04:47.499 --> 00:04:49.132
+and set your status to Online.
+
+75
+00:04:49.632 --> 00:04:53.688
+To call from a ticket, click the requester's
+phone number in Customer context,
+
+76
+00:04:53.708 --> 00:04:56.108
+and the dialer opens with
+the number already filled in.
+
+77
+00:04:56.658 --> 00:05:01.061
+On a call ticket, start with the
+summary and verify it in the transcript.
+
+78
+00:05:01.081 --> 00:05:05.564
+When either is unclear, the audio
+recording is the source of truth.
+
+79
+00:05:06.114 --> 00:05:08.325
+Duplicates are merged from a view.
+
+80
+00:05:08.345 --> 00:05:14.001
+Tick the checkboxes of two tickets from the
+exact same requester with the exact same issue.
+
+81
+00:05:14.501 --> 00:05:19.108
+Click Merge, keep the original
+ticket as the survivor, and confirm.
+
+82
+00:05:19.128 --> 00:05:23.084
+Merges are permanent, and a shift
+lead or Tier 2 handles them.
+
+83
+00:05:23.984 --> 00:05:27.882
+Finally, five daily habits
+that keep every ticket clean.
+
+84
+00:05:28.482 --> 00:05:30.697
+One. Read the left panel first.
+
+85
+00:05:31.097 --> 00:05:33.170
+Two. Claim it and stay on it.
+
+86
+00:05:33.570 --> 00:05:37.132
+Three. Verify AI and call summaries.
+
+87
+00:05:37.532 --> 00:05:39.599
+Four. Keep the status honest.
+
+88
+00:05:39.999 --> 00:05:41.970
+Five. Pause before Submit.
+
+89
+00:05:42.570 --> 00:05:46.919
+That is the Agent Workspace. Open
+your queue, and take the next ticket.
