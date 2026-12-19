@@ -1,0 +1,235 @@
+# Secret scan, robots guard, and dash check on pull requests to main.
+# Reads this repo only. No secrets. Does not fetch the live site.
+name: safety
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  safety:
+    name: safety
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Secret scan
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import subprocess
+          import sys
+
+          LITERAL = re.compile(
+              r'ghp_[A-Za-z0-9]{20,}'
+              r'|github_pat_[A-Za-z0-9_]{20,}'
+              r'|sk-[A-Za-z0-9]{20,}'
+              r'|xox[a-z]-[A-Za-z0-9-]{10,}'
+              r'|\bAKIA[0-9A-Z]{16}\b'
+              r'|-----BEGIN [A-Z ]*PRIVATE KEY'
+          )
+          ASSIGN = re.compile(r'(?i)(?:password|api_key|secret|token)\s*[=:]\s*')
+          BEARER = re.compile(r'(?i)(?<![A-Za-z])Bearer\s+')
+          MESSAGE = re.compile(
+              r'\+\s|\s\+'
+              r'|(?i:\b(?:missing|error|failed|invalid|unable|expected|report)\b)'
+              r'|:\s'
+          )
+
+          def read_quoted(s):
+              q = s[0]
+              i = 1
+              while i < len(s):
+                  if s[i] == '\\':
+                      i += 2
+                      continue
+                  if s[i] == q:
+                      return s[1:i]
+                  i += 1
+              return None
+
+          def quoted_reference(rest):
+              if len(rest) < 2 or rest[0] not in '"\'':
+                  return False
+              body = rest[1:]
+              if body.startswith('$(') or body.startswith('${'):
+                  return True
+              return re.match(r'\$[A-Za-z_]', body) is not None
+
+          def expansion(val):
+              v = val.strip()
+              if re.fullmatch(r'\$[A-Za-z_][A-Za-z0-9_]*', v):
+                  return True
+              if re.fullmatch(r'\$\{.*\}', v, re.DOTALL):
+                  return True
+              if v.startswith('$(') and v.endswith(')'):
+                  return True
+              if len(v) >= 2 and v[0] == '`' and v[-1] == '`':
+                  return True
+              return False
+
+          def message(val):
+              return bool(re.search(r'\s', val) and MESSAGE.search(val))
+
+          def assigned_secret(text):
+              for m in ASSIGN.finditer(text):
+                  rest = text[m.end():]
+                  if not rest or rest[0] not in '"\'':
+                      continue
+                  if quoted_reference(rest):
+                      continue
+                  val = read_quoted(rest)
+                  if val is None or expansion(val) or message(val):
+                      continue
+                  if len(val) >= 6:
+                      return True
+              return False
+
+          def bearer_literal(text):
+              for m in BEARER.finditer(text):
+                  rest = text[m.end():]
+                  if rest[:1] in '"\'':
+                      rest = rest[1:]
+                  if rest.startswith('$'):
+                      continue
+                  if re.match(r'[A-Za-z0-9_\-~+/=.]{16,}', rest):
+                      return True
+              return False
+
+          def secret_hit(text):
+              return bool(LITERAL.search(text) or bearer_literal(text) or assigned_secret(text))
+
+          files = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+          bad = []
+          scanned = 0
+          for path in files:
+              if not path or not os.path.isfile(path):
+                  continue
+              try:
+                  text = open(path, encoding='utf-8').read()
+              except (UnicodeDecodeError, OSError):
+                  continue
+              scanned += 1
+              if secret_hit(text):
+                  bad.append(path)
+          for path in bad:
+              print('BLOCK secret or key', path)
+          print('secret scan: %d files, %d blocked' % (scanned, len(bad)))
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Check noindex, nofollow and disallow-all robots.txt
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          PAGES = [
+              'index.html',
+              'end-user/index.html',
+              'equipment/index.html',
+              'agent/index.html',
+              'advisories/index.html',
+              'drake-install/index.html',
+              'tech-audit/index.html',
+              'esign-pads/index.html',
+              'remote-access/index.html',
+          ]
+          ROBOTS_META = '<meta name="robots" content="noindex, nofollow">'
+          GOOGLEBOT_META = '<meta name="googlebot" content="noindex, nofollow">'
+          EXPECTED_ROBOTS = 'User-agent: *\nDisallow: /\n'
+
+          failed = False
+          robots_path = Path('robots.txt')
+          if not robots_path.is_file():
+              print('robots.txt is missing', file=sys.stderr)
+              failed = True
+          else:
+              robots = robots_path.read_text(encoding='utf-8').replace('\r\n', '\n')
+              if robots != EXPECTED_ROBOTS:
+                  print('robots.txt must stay User-agent: * / Disallow: /', file=sys.stderr)
+                  failed = True
+              else:
+                  print('robots.txt disallow-all ok')
+
+          if len(PAGES) != 9:
+              print('expected 9 pages', file=sys.stderr)
+              failed = True
+
+          for page in PAGES:
+              path = Path(page)
+              if not path.is_file():
+                  print(page + ' is missing', file=sys.stderr)
+                  failed = True
+                  continue
+              html = path.read_text(encoding='utf-8')
+              if ROBOTS_META not in html:
+                  print(page + ' must keep noindex, nofollow robots meta', file=sys.stderr)
+                  failed = True
+              if GOOGLEBOT_META not in html:
+                  print(page + ' must keep noindex, nofollow googlebot meta', file=sys.stderr)
+                  failed = True
+              if ROBOTS_META in html and GOOGLEBOT_META in html:
+                  print(page + ' noindex, nofollow ok')
+
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Check owned files for em dashes and en dashes
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          import sys
+
+          DASH = ('\u2013', '\u2014')
+          PROTECTED_PREFIXES = (
+              'translations/',
+              'templates/',
+              'settings/',
+          )
+          PROTECTED_FILES = {
+              'style.css',
+              'manifest.json',
+              'thumbnail.png',
+              'assets/jquery.toc.js',
+              'assets/jquery.toc.min.js',
+          }
+
+          def protected(path):
+              if path in PROTECTED_FILES:
+                  return True
+              return path.startswith(PROTECTED_PREFIXES)
+
+          files = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
+          bad = []
+          scanned = 0
+          skipped = 0
+          for path in files:
+              if not path or not os.path.isfile(path):
+                  continue
+              if protected(path):
+                  skipped += 1
+                  continue
+              try:
+                  text = open(path, encoding='utf-8').read()
+              except (UnicodeDecodeError, OSError):
+                  skipped += 1
+                  continue
+              scanned += 1
+              if any(ch in text for ch in DASH):
+                  bad.append(path)
+          for path in bad:
+              print('BLOCK em or en dash', path)
+          print('dash check: %d owned files, %d skipped, %d blocked' % (scanned, skipped, len(bad)))
+          sys.exit(1 if bad else 0)
+          PY

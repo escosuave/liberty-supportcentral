@@ -419,7 +419,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Marketing Support form banner
     if (formId === '1500001438362') {
-      bannerHtml = 'Note: Current Marketing Support reply time is 2–3 days';
+      bannerHtml = 'Note: Current Marketing Support reply time is 2-3 days';
     }
 
     // If it's not one of those two forms, do nothing
