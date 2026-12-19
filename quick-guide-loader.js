@@ -426,7 +426,21 @@
     });
   }
 
+  function ensureCardButtonStyles() {
+    if (document.getElementById('sc-qg-card-styles')) return;
+    var s = document.createElement('style');
+    s.id = 'sc-qg-card-styles';
+    s.textContent =
+      '[data-sc-qg-card="1"] .sc-qg-card-acts,.article-body [data-sc-qg-card="1"] .sc-qg-card-acts{display:flex !important;align-items:center;gap:10px;flex-wrap:wrap}' +
+      '.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:link,.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:visited,.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:hover,.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:focus,.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:active,[data-sc-qg-card="1"] a.sc-qg-card-watch:link,[data-sc-qg-card="1"] a.sc-qg-card-watch:visited,[data-sc-qg-card="1"] a.sc-qg-card-watch:hover,[data-sc-qg-card="1"] a.sc-qg-card-watch:focus,[data-sc-qg-card="1"] a.sc-qg-card-watch:active{color:#FFFFFF !important;background-color:#0D1B35 !important;text-decoration:none !important}' +
+      '.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:hover,[data-sc-qg-card="1"] a.sc-qg-card-watch:hover{background-color:#162B52 !important}' +
+      '.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch span,[data-sc-qg-card="1"] a.sc-qg-card-watch span{color:#FFFFFF !important}' +
+      '.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:link,.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:visited,.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:hover,.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:focus,.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:active,.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:link,.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:visited,.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:hover,.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:focus,.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:active,[data-sc-qg-card="1"] a.sc-qg-card-pdf:link,[data-sc-qg-card="1"] a.sc-qg-card-pdf:visited,[data-sc-qg-card="1"] a.sc-qg-card-pdf:hover,[data-sc-qg-card="1"] a.sc-qg-card-pdf:focus,[data-sc-qg-card="1"] a.sc-qg-card-pdf:active,[data-sc-qg-card="1"] a.sc-qg-card-hub:link,[data-sc-qg-card="1"] a.sc-qg-card-hub:visited,[data-sc-qg-card="1"] a.sc-qg-card-hub:hover,[data-sc-qg-card="1"] a.sc-qg-card-hub:focus,[data-sc-qg-card="1"] a.sc-qg-card-hub:active{color:#0D1B35 !important;text-decoration:none !important}';
+    document.head.appendChild(s);
+  }
+
   function ensureCardStyles() {
+    ensureCardButtonStyles();
     if (document.getElementById('sc-qg-card-css')) return;
     var s = document.createElement('style');
     s.id = 'sc-qg-card-css';
@@ -437,7 +451,7 @@
       '[data-sc-qg-card] .sc-qg-card-desc{margin:0 0 14px;font-size:15px;line-height:1.45;color:#334155}' +
       '[data-sc-qg-card] .sc-qg-card-acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}' +
       '[data-sc-qg-card] .sc-qg-card-acts a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none}' +
-      '[data-sc-qg-card] .sc-qg-card-watch{background:#0D1B35;color:#fff;border:1.5px solid #0D1B35}' +
+      '[data-sc-qg-card] .sc-qg-card-watch{background:#0D1B35;color:#FFFFFF;border:1.5px solid #0D1B35}' +
       '[data-sc-qg-card] .sc-qg-card-pdf{background:#fff;color:#0D1B35;border:1.5px solid #0D1B35}' +
       '[data-sc-qg-card] .sc-qg-card-hub{background:#fff;color:#0D1B35;border:1.5px solid #C8993A}' +
       '[data-sc-qg-card] .sc-qg-card-div{border:0;border-top:1px solid #C8993A;margin:0 0 12px}' +
@@ -452,7 +466,7 @@
       '<strong class="sc-qg-card-title">' + g.plain + '</strong>' +
       '<p class="sc-qg-card-desc">' + (g.cardDesc || '') + '</p>' +
       '<div class="sc-qg-card-acts">' +
-      '<a class="sc-qg-card-watch" href="' + g.page + '">Watch Interactive Walkthrough</a>' +
+      '<a class="sc-qg-card-watch" href="' + g.page + '"><span style="color:#FFFFFF !important">Watch Interactive Walkthrough</span></a>' +
       '<a class="sc-qg-card-pdf" href="' + g.pdf + '" download>Download Quick Guide PDF</a>' +
       '<a class="sc-qg-card-hub" href="' + HUB + '/">Browse All Quick Guides</a>' +
       '</div>' +
@@ -537,6 +551,7 @@
 
   function init() {
     ensureFonts();
+    ensureCardButtonStyles();
     var mount = findMount();
     if (mount && !mount.getAttribute('data-sc-qg-built')) {
       mount.setAttribute('data-sc-qg-built', 'true');
