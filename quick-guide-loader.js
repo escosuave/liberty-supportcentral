@@ -558,6 +558,7 @@ var STAGE_CSS = [
     s.id = 'sc-qg-card-css';
     s.textContent =
       '[data-sc-qg-card]{box-sizing:border-box;background:#F8FAFC;border:1px solid #C8993A;border-left:5px solid #0D1B35;border-radius:10px;padding:18px 20px;margin:18px 0;color:#0D1B35;font-family:"DM Sans",system-ui,sans-serif}' +
+      '[data-sc-qg-card="stage"]{display:block;background:transparent;border:0;border-left:0;border-radius:0;padding:0;margin:14px 0}' +
       '[data-sc-qg-card] .sc-qg-card-eye{display:block;margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#C8993A}' +
       '[data-sc-qg-card] .sc-qg-card-title{display:block;margin:0 0 8px;font-family:"DM Serif Display",Georgia,serif;font-size:22px;line-height:1.2;color:#0D1B35}' +
       '[data-sc-qg-card] .sc-qg-card-desc{margin:0 0 14px;font-size:15px;line-height:1.45;color:#334155}' +
@@ -687,9 +688,37 @@ var STAGE_CSS = [
     }
   }
 
+  function upgradeStandaloneCalloutImages() {
+    var imgs = document.querySelectorAll(
+      'img[src*="quick-guides-header-callout"],img[srcset*="quick-guides-header-callout"],img[data-src*="quick-guides-header-callout"]'
+    );
+    if (!imgs.length) return;
+    ensureCardStyles();
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      if (!img.parentNode || (img.closest && img.closest('[data-sc-qg-card]'))) continue;
+      var host = document.createElement('span');
+      host.setAttribute('data-sc-qg-card', 'stage');
+      var link = document.createElement('a');
+      link.className = 'sc-qg-card-callout';
+      link.href = HUB + '/';
+      link.setAttribute('aria-label', 'Open Quick Guides from the Support Central header');
+      link.innerHTML = stageHTML();
+      host.appendChild(link);
+      var parent = img.parentNode;
+      if (parent && parent.tagName === 'A' && parent.parentNode && parent.querySelectorAll('img').length === 1 && !(parent.textContent || '').trim()) {
+        if (parent.getAttribute('href')) link.href = parent.getAttribute('href');
+        parent.parentNode.replaceChild(host, parent);
+      } else {
+        parent.replaceChild(host, img);
+      }
+    }
+  }
+
   function initArticleCards() {
     hydrateHooks();
     injectArticleCard();
+    upgradeStandaloneCalloutImages();
   }
 
   function init() {
