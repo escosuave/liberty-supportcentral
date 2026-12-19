@@ -15,11 +15,11 @@
   var GUIDES = {
     'end-user': {
       id: 'end-user', title: 'How Do I Submit Support Tickets &amp; Access <em>KB Articles?</em>', plain: 'How Do I Submit Support Tickets & Access KB Articles?', name: 'How Do I Submit Support Tickets &amp; Access KB Articles?',
-      videoDesc: '6:23 walkthrough', pdfDesc: '14-page illustrated guide',
+      videoDesc: '6:27 walkthrough', pdfDesc: '14-page illustrated guide',
       cardDesc: 'Sign in, search the Knowledge Base, submit Tech Support and Tax Support tickets, and track them to resolution.',
-      video: 'https://media.escosuave.com/support-central-end-user-tour-v4.mp4',
-      captions: HUB + '/captions/support-central-end-user-tour-v4.vtt',
-      pdf: HUB + '/guides/Support_Central_End_User_Quick_Guide_v3.pdf', page: HUB + '/end-user/'
+      video: 'https://media.escosuave.com/support-central-end-user-tour-v5.mp4',
+      captions: HUB + '/captions/support-central-end-user-tour-v5.vtt',
+      pdf: HUB + '/guides/Support_Central_End_User_Quick_Guide_v4.pdf', page: HUB + '/end-user/'
     },
     'equipment': {
       id: 'equipment', title: 'Equipment Requirements', plain: 'Equipment Requirements', name: 'Equipment Requirements',
