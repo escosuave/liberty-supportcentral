@@ -10,8 +10,6 @@
   window.__scQuickGuidesV2 = true;
 
   var HUB = 'https://escosuave.github.io/liberty-supportcentral';
-  var CALLOUT_WEBP = 'https://media.escosuave.com/quick-guides-header-callout-v2.webp';
-  var CALLOUT_PNG = 'https://media.escosuave.com/quick-guides-header-callout-v2.png';
   var GUIDES = {
     'end-user': {
       id: 'end-user', title: 'How Do I Submit Support Tickets &amp; Access <em>KB Articles?</em>', plain: 'How Do I Submit Support Tickets & Access KB Articles?', name: 'How Do I Submit Support Tickets &amp; Access KB Articles?',
@@ -442,6 +440,117 @@
     document.head.appendChild(s);
   }
 
+/* Animated Quick Guides header stage (pure HTML + CSS, replaces the old animated WebP callout image). */
+var STAGE_CSS = [
+  '[data-sc-qg-card] .sc-qg-card-callout{display:block;text-decoration:none !important;border-radius:10px}',
+  '[data-sc-qg-card] .sc-qg-card-callout:focus-visible{outline:3px solid #C8993A;outline-offset:3px}',
+  '[data-sc-qg-card] .sc-qg-stage,[data-sc-qg-card] .sc-qg-stage *,[data-sc-qg-card] .sc-qg-stage *::before,[data-sc-qg-card] .sc-qg-stage *::after{box-sizing:border-box}',
+  '[data-sc-qg-card] .sc-qg-stage{container-type:inline-size;position:relative;display:block;overflow:hidden;border-radius:10px;border:1px solid rgba(200,153,58,0.45);background:radial-gradient(ellipse 46% 70% at 31% 8%,rgba(243,211,122,0.30) 0%,rgba(243,211,122,0.10) 38%,rgba(243,211,122,0) 70%),linear-gradient(180deg,#0D1B35 0%,#08142B 100%);color:#FFFFFF;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.3;text-align:left;box-shadow:0 14px 34px rgba(8,20,43,0.28),inset 0 1px 0 rgba(255,255,255,0.06)}',
+  '[data-sc-qg-card] .sc-qg-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(200,153,58,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(200,153,58,0.08) 1px,transparent 1px);background-size:28px 28px;background-position:center top}',
+  '[data-sc-qg-card] .sc-qg-nav{position:relative;z-index:3;display:flex;align-items:center;gap:14px;height:62px;padding:0 18px;background:linear-gradient(180deg,rgba(13,27,53,0.92),rgba(8,20,43,0.86));border-bottom:1px solid rgba(200,153,58,0.55);box-shadow:0 6px 18px rgba(0,0,0,0.25)}',
+  '[data-sc-qg-card] .sc-qg-brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:0}',
+  '[data-sc-qg-card] .sc-qg-torch{display:block;width:30px;height:30px;flex:0 0 auto}',
+  '[data-sc-qg-card] .sc-qg-brand-txt{display:flex;flex-direction:column;line-height:1}',
+  '[data-sc-qg-card] .sc-qg-brand-lib{display:block;font-size:8.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#D9A73E;margin:0 0 3px}',
+  '[data-sc-qg-card] .sc-qg-brand-name{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:19px;color:#FFFFFF;white-space:nowrap}',
+  '[data-sc-qg-card] .sc-qg-brand-name i{font-style:italic;color:#F3D37A}',
+  '[data-sc-qg-card] .sc-qg-pillwrap{position:relative;display:inline-flex;flex:0 0 auto;margin-left:10px;z-index:4}',
+  '[data-sc-qg-card] .sc-qg-beacon{position:absolute;inset:-3px;border-radius:999px;border:2px solid rgba(243,211,122,0.85);box-shadow:0 0 14px rgba(243,211,122,0.45);pointer-events:none;animation:scqgBeacon 2.2s cubic-bezier(0.2,0.6,0.3,1) infinite}',
+  '[data-sc-qg-card] .sc-qg-beacon-b{animation-delay:1.1s}',
+  '[data-sc-qg-card] .sc-qg-pill{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 12px;border-radius:999px;background:linear-gradient(180deg,#F6DC88 0%,#D9A73E 100%);color:#0D1B35;font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;border:1px solid #FBE7A8;box-shadow:0 0 0 3px rgba(13,27,53,0.9),0 0 0 4px rgba(243,211,122,0.55),0 6px 18px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.6);animation:scqgPress 5.5s ease-in-out infinite;transform-origin:50% 50%}',
+  '[data-sc-qg-card] .sc-qg-pill svg{display:block;width:15px;height:15px;flex:0 0 auto;position:relative;z-index:1}',
+  '[data-sc-qg-card] .sc-qg-pill .sc-qg-ch{display:inline-flex;position:relative;z-index:1;width:11px;height:11px;margin-left:1px}',
+  '[data-sc-qg-card] .sc-qg-pill-t{position:relative;z-index:1}',
+  '[data-sc-qg-card] .sc-qg-shine{position:absolute;top:-20%;bottom:-20%;left:0;width:38%;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.85) 50%,rgba(255,255,255,0) 100%);transform:translateX(-160%) skewX(-20deg);animation:scqgShine 2.75s ease-in-out infinite;z-index:2;mix-blend-mode:screen}',
+  '[data-sc-qg-card] .sc-qg-navlinks{display:flex;align-items:center;gap:18px;margin-left:auto;font-size:12.5px;font-weight:500;color:rgba(226,232,240,0.72);white-space:nowrap}',
+  '[data-sc-qg-card] .sc-qg-body{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;padding:14px 18px 20px 18px;min-height:236px}',
+  '[data-sc-qg-card] .sc-qg-left{position:relative;display:block;min-height:200px;padding-top:4px;margin-left:0}',
+  '[data-sc-qg-card] .sc-qg-drop{position:relative;display:block;width:100%;max-width:290px;border-radius:12px;background:linear-gradient(180deg,#10213F 0%,#0B1830 100%);border:1px solid rgba(200,153,58,0.6);box-shadow:0 18px 40px rgba(0,0,0,0.45),0 0 0 1px rgba(255,255,255,0.04) inset;padding:12px;transform-origin:30% 0;animation:scqgDrop 5.5s cubic-bezier(0.22,1,0.36,1) infinite;opacity:0}',
+  '[data-sc-qg-card] .sc-qg-drop::before{content:"";position:absolute;top:-6px;left:34px;width:11px;height:11px;background:#10213F;border-left:1px solid rgba(200,153,58,0.6);border-top:1px solid rgba(200,153,58,0.6);transform:rotate(45deg)}',
+  '[data-sc-qg-card] .sc-qg-drop-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 9px;border-bottom:1px solid rgba(200,153,58,0.25);margin-bottom:9px}',
+  '[data-sc-qg-card] .sc-qg-drop-eye{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#F3D37A}',
+  '[data-sc-qg-card] .sc-qg-drop-sub{font-size:10.5px;color:rgba(226,232,240,0.65);white-space:nowrap}',
+  '[data-sc-qg-card] .sc-qg-tray{position:relative;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);overflow:hidden}',
+  '[data-sc-qg-card] .sc-qg-tray + .sc-qg-tray{margin-top:8px}',
+  '[data-sc-qg-card] .sc-qg-tray-hot{background:linear-gradient(90deg,rgba(243,211,122,0.20),rgba(243,211,122,0.06));border-color:rgba(243,211,122,0.55)}',
+  '[data-sc-qg-card] .sc-qg-tray-hot::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,243,200,0.22) 50%,rgba(255,255,255,0) 100%);transform:translateX(-120%);animation:scqgRow 5.5s ease-in-out infinite;pointer-events:none}',
+  '[data-sc-qg-card] .sc-qg-tile{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;flex:0 0 auto}',
+  '[data-sc-qg-card] .sc-qg-tile svg{display:block;width:16px;height:16px}',
+  '[data-sc-qg-card] .sc-qg-tile-v{background:linear-gradient(180deg,#F6DC88,#D9A73E);color:#0D1B35}',
+  '[data-sc-qg-card] .sc-qg-tile-p{background:#0D1B35;color:#F3D37A;border:1px solid rgba(243,211,122,0.6)}',
+  '[data-sc-qg-card] .sc-qg-tray-txt{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0;flex:1 1 auto}',
+  '[data-sc-qg-card] .sc-qg-tray-name{display:block;font-size:13px;font-weight:700;color:#FFFFFF;white-space:normal}',
+  '[data-sc-qg-card] .sc-qg-tray-desc{display:block;font-size:11px;color:rgba(226,232,240,0.7);margin-top:2px;white-space:normal}',
+  '[data-sc-qg-card] .sc-qg-tray-go{position:relative;z-index:1;display:block;width:14px;height:14px;color:#F3D37A;flex:0 0 auto}',
+  '[data-sc-qg-card] .sc-qg-drop-foot{display:flex;justify-content:space-between;align-items:center;padding:9px 2px 0;margin-top:9px;border-top:1px solid rgba(200,153,58,0.25);font-size:10.5px;color:rgba(226,232,240,0.65)}',
+  '[data-sc-qg-card] .sc-qg-drop-foot b{font-weight:700;color:#F3D37A}',
+  '[data-sc-qg-card] .sc-qg-cursor{position:absolute;z-index:6;left:58%;top:52%;width:24px;height:24px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.55));animation:scqgCursor 5.5s cubic-bezier(0.45,0,0.2,1) infinite;opacity:0}',
+  '[data-sc-qg-card] .sc-qg-cursor svg{display:block;width:100%;height:100%}',
+  '[data-sc-qg-card] .sc-qg-ripple{position:absolute;z-index:5;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #F3D37A;box-shadow:0 0 16px rgba(243,211,122,0.8);pointer-events:none;opacity:0;animation:scqgRipple 5.5s ease-out infinite}',
+  '[data-sc-qg-card] .sc-qg-note{position:relative;display:block;background:linear-gradient(180deg,#FFFDF7 0%,#FBF5E6 100%);border:1px solid #C8993A;border-radius:12px;padding:18px 18px 16px;color:#0D1B35;box-shadow:0 16px 36px rgba(0,0,0,0.38),0 0 0 4px rgba(200,153,58,0.10);animation:scqgNote 5.5s ease-in-out infinite}',
+  '[data-sc-qg-card] .sc-qg-note-pin{position:absolute;top:-15px;right:22px;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#F6DC88,#D9A73E);color:#0D1B35;border:2px solid #0D1B35;box-shadow:0 4px 12px rgba(0,0,0,0.35);animation:scqgPin 1.8s ease-in-out infinite}',
+  '[data-sc-qg-card] .sc-qg-note-pin svg{display:block;width:15px;height:15px}',
+  '[data-sc-qg-card] .sc-qg-note-eye{display:inline-block;padding:4px 9px;border-radius:999px;background:#0D1B35;color:#F3D37A;font-size:10px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;margin:0 0 9px}',
+  '[data-sc-qg-card] .sc-qg-note-title{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:22px;line-height:1.18;color:#0D1B35;margin:0 0 7px}',
+  '[data-sc-qg-card] .sc-qg-note-desc{display:block;font-size:13px;line-height:1.45;color:#334155;margin:0}',
+  '@keyframes scqgBeacon{0%{transform:scale(1);opacity:0.9}70%{transform:scale(1.38,1.75);opacity:0}100%{transform:scale(1.38,1.75);opacity:0}}',
+  '@keyframes scqgShine{0%{transform:translateX(-160%) skewX(-20deg)}55%{transform:translateX(330%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}',
+  '@keyframes scqgPress{0%,23%,32%,100%{transform:scale(1)}26%{transform:scale(0.93)}29.5%{transform:scale(1.04)}}',
+  '@keyframes scqgCursor{0%{transform:translate(120px,210px);opacity:0}5%{opacity:1}24%{transform:translate(0,0);opacity:1}27%{transform:translate(0,3px) scale(0.9);opacity:1}31%{transform:translate(0,0) scale(1);opacity:1}82%{transform:translate(0,0);opacity:1}86%{transform:translate(30px,50px);opacity:1}96%{transform:translate(120px,210px);opacity:1}100%{transform:translate(120px,210px);opacity:0}}',
+  '@keyframes scqgRipple{0%,24%{transform:scale(0.3);opacity:0}25.5%{transform:scale(0.5);opacity:0.95}34%{transform:scale(2.3);opacity:0}100%{transform:scale(2.3);opacity:0}}',
+  '@keyframes scqgDrop{0%,29%{opacity:0;transform:translateY(-10px) scale(0.92)}33%{opacity:1;transform:translateY(3px) scale(1.025)}37%,81%{opacity:1;transform:translateY(0) scale(1)}90%,100%{opacity:0;transform:translateY(-8px) scale(0.95)}}',
+  '@keyframes scqgRow{0%,38%{transform:translateX(-120%)}62%{transform:translateX(260%)}100%{transform:translateX(260%)}}',
+  '@keyframes scqgNote{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}',
+  '@keyframes scqgPin{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}',
+  '@container (min-width: 721px){[data-sc-qg-card] .sc-qg-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}[data-sc-qg-card] .sc-qg-drop{position:absolute;left:186px;top:4px;width:262px;max-width:262px}[data-sc-qg-card] .sc-qg-left{min-height:252px}}',
+  '@container (max-width: 1040px){[data-sc-qg-card] .sc-qg-navlinks{gap:13px;font-size:12px}}',
+  '@container (max-width: 800px){[data-sc-qg-card] .sc-qg-navlinks{display:none}}',
+  '@container (max-width: 720px){[data-sc-qg-card] .sc-qg-body{grid-template-columns:minmax(0,1fr);gap:26px;padding:14px 14px 16px;align-items:stretch}[data-sc-qg-card] .sc-qg-left{margin-left:0;display:flex;justify-content:center;min-height:196px}[data-sc-qg-card] .sc-qg-drop{max-width:300px}[data-sc-qg-card] .sc-qg-nav{padding:0 14px;gap:10px}[data-sc-qg-card] .sc-qg-pillwrap{margin-left:auto;margin-right:auto}}',
+  '@container (max-width: 380px){[data-sc-qg-card] .sc-qg-tray-go{display:none}[data-sc-qg-card] .sc-qg-tray{padding:8px}[data-sc-qg-card] .sc-qg-brand-lib{display:none}[data-sc-qg-card] .sc-qg-brand-name{font-size:16px}[data-sc-qg-card] .sc-qg-torch{width:26px;height:26px}[data-sc-qg-card] .sc-qg-pill{height:32px;padding:0 10px 0 9px;font-size:12px;gap:4px}[data-sc-qg-card] .sc-qg-nav{height:56px;padding:0 10px}[data-sc-qg-card] .sc-qg-note{padding:16px 14px 14px}[data-sc-qg-card] .sc-qg-note-title{font-size:20px}[data-sc-qg-card] .sc-qg-drop-sub{display:none}}',
+  '@container (max-width: 290px){[data-sc-qg-card] .sc-qg-brand-txt{display:none}[data-sc-qg-card] .sc-qg-pillwrap{margin-left:auto;margin-right:0}[data-sc-qg-card] .sc-qg-drop{padding:10px}[data-sc-qg-card] .sc-qg-tray-desc{font-size:10.5px}}',
+  '@media (max-width: 680px){[data-sc-qg-card] .sc-qg-navlinks{display:none}}',
+  '@media (prefers-reduced-motion: reduce){[data-sc-qg-card] .sc-qg-stage *,[data-sc-qg-card] .sc-qg-stage *::after{animation:none !important}[data-sc-qg-card] .sc-qg-drop{opacity:1}[data-sc-qg-card] .sc-qg-cursor{opacity:1;transform:none}[data-sc-qg-card] .sc-qg-beacon{opacity:0.6}}'
+].join('');
+  var TORCH = '<svg class="sc-qg-torch" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14.5" fill="#0A1730" stroke="#C8993A" stroke-width="1.5"/><path d="M16 5.5c2.6 3.4 1.3 5.6.1 7 2-.5 4 .9 4.2 3.4.3 3.4-2.4 5.6-4.5 6.9-2.6-1.5-4.9-3.9-4.5-7.1.3-2.2 2-3.5 3.5-3.9C13.6 10.2 13.2 8 16 5.5z" fill="#F3D37A"/><path d="M16 11.2c1.2 1.7.6 2.8 0 3.5.9-.2 1.8.5 1.9 1.6.1 1.5-1.1 2.5-2 3.1-1.1-.7-2.1-1.8-1.9-3.2.1-1 .9-1.6 1.6-1.8-.5-.7-.7-1.8.4-3.2z" fill="#FFF6D6"/><path d="M12.8 23.4h6.4l-.7 3.1h-5z" fill="#C8993A"/></svg>';
+  var CURSOR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 2.8l13.4 9.2-6.1 1.1 3.4 6.3-2.7 1.4-3.3-6.3-4.7 4.1z" fill="#FFFFFF" stroke="#0D1B35" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+  var PLAY_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"/></svg>';
+  var DOC_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 1.8h5.2L12.4 5v9.2H4z"/><path d="M9 1.8V5h3.4"/><path d="M6 8.4h4.4M6 10.8h4.4"/></svg>';
+  var GO_SVG = '<svg class="sc-qg-tray-go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>';
+  var UP_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 13V3.5M3.8 7.6L8 3.4l4.2 4.2"/></svg>';
+
+  function stageHTML() {
+    return '<span class="sc-qg-stage" aria-hidden="true">' +
+      '<span class="sc-qg-nav">' +
+        '<span class="sc-qg-brand">' + TORCH +
+          '<span class="sc-qg-brand-txt"><span class="sc-qg-brand-lib">Liberty Tax</span><span class="sc-qg-brand-name">Support <i>Central</i></span></span>' +
+        '</span>' +
+        '<span class="sc-qg-pillwrap">' +
+          '<span class="sc-qg-beacon"></span><span class="sc-qg-beacon sc-qg-beacon-b"></span>' +
+          '<span class="sc-qg-pill"><span class="sc-qg-shine"></span>' + IQ + '<span class="sc-qg-pill-t">Quick Guides</span><span class="sc-qg-ch">' + ICH + '</span></span>' +
+          '<span class="sc-qg-ripple"></span>' +
+          '<span class="sc-qg-cursor">' + CURSOR_SVG + '</span>' +
+        '</span>' +
+        '<span class="sc-qg-navlinks"><span>Submit a Ticket</span><span>My Tickets</span><span>Connect &amp; Resources</span><span>Tools &amp; Apps</span></span>' +
+      '</span>' +
+      '<span class="sc-qg-body">' +
+        '<span class="sc-qg-left">' +
+          '<span class="sc-qg-drop">' +
+            '<span class="sc-qg-drop-head"><span class="sc-qg-drop-eye">Quick Guides</span><span class="sc-qg-drop-sub">Choose how you want to learn</span></span>' +
+            '<span class="sc-qg-tray sc-qg-tray-hot"><span class="sc-qg-tile sc-qg-tile-v">' + PLAY_SVG + '</span><span class="sc-qg-tray-txt"><span class="sc-qg-tray-name">Video Guides</span><span class="sc-qg-tray-desc">Watch short walkthroughs</span></span>' + GO_SVG + '</span>' +
+            '<span class="sc-qg-tray"><span class="sc-qg-tile sc-qg-tile-p">' + DOC_SVG + '</span><span class="sc-qg-tray-txt"><span class="sc-qg-tray-name">PDF Guides</span><span class="sc-qg-tray-desc">Read illustrated step-by-step guides</span></span>' + GO_SVG + '</span>' +
+            '<span class="sc-qg-drop-foot"><span>All guides on one page</span><b>Open Hub &#8599;</b></span>' +
+          '</span>' +
+        '</span>' +
+        '<span class="sc-qg-note">' +
+          '<span class="sc-qg-note-pin">' + UP_SVG + '</span>' +
+          '<span class="sc-qg-note-eye">Always in the top header</span>' +
+          '<span class="sc-qg-note-title">Click Quick Guides from any page</span>' +
+          '<span class="sc-qg-note-desc">Watch short walkthrough videos or open printable PDF guides anytime.</span>' +
+        '</span>' +
+      '</span>' +
+    '</span>';
+  }
+
   function ensureCardStyles() {
     ensureCardButtonStyles();
     if (document.getElementById('sc-qg-card-css')) return;
@@ -461,7 +570,7 @@
       '[data-sc-qg-card] .sc-qg-card-tip{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#334155}' +
       '[data-sc-qg-card] .sc-qg-card-callout{display:block}' +
       '[data-sc-qg-card] .sc-qg-card-callout picture{display:block}' +
-      '[data-sc-qg-card] .sc-qg-card-callout img{display:block;width:100%;height:auto;border-radius:8px}';
+      '[data-sc-qg-card] .sc-qg-card-callout img{display:block;width:100%;height:auto;border-radius:8px}' + STAGE_CSS;
     document.head.appendChild(s);
   }
 
@@ -476,7 +585,7 @@
       '</div>' +
       '<hr class="sc-qg-card-div">' +
       '<p class="sc-qg-card-tip">Tip: Watch the walkthrough, then download the Quick Guide PDF for the illustrated steps.</p>' +
-      '<a class="sc-qg-card-callout" href="' + g.page + '"><picture><source srcset="' + CALLOUT_WEBP + '" type="image/webp"><img src="' + CALLOUT_PNG + '" alt="Open Quick Guides from the Support Central header"></picture></a>';
+      '<a class="sc-qg-card-callout" href="' + g.page + '" aria-label="Open Quick Guides from the Support Central header">' + stageHTML() + '</a>';
   }
 
   function fillCard(el, g) {
