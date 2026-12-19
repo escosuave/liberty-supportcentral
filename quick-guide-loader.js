@@ -22,7 +22,7 @@
       pdf: HUB + '/guides/Support_Central_End_User_Quick_Guide_v3.pdf', page: HUB + '/end-user/'
     },
     'equipment': {
-      id: 'equipment', title: 'What Are the <em>Equipment Requirements</em> for My Office?', plain: 'What Are the Equipment Requirements for My Office?', name: 'What Are the Equipment Requirements for My Office?',
+      id: 'equipment', title: 'Equipment Requirements', plain: 'Equipment Requirements', name: 'Equipment Requirements',
       videoDesc: '4:21 overview', pdfDesc: '7-page US &amp; Canada checklist',
       cardDesc: 'The standard tax office hardware stack for U.S. and Canada offices, and what not to buy.',
       video: 'https://media.escosuave.com/equipment-requirements-tour-v2.mp4',
@@ -69,7 +69,7 @@
       pdf: HUB + '/guides/Remote_Access_Quick_Guide_v1.pdf', page: HUB + '/remote-access/'
     },
     'agent': {
-      id: 'agent', title: 'Agent <em>Experience</em>', plain: 'Agent Experience', name: 'Support Central Agent Experience',
+      id: 'agent', title: 'Support Central Agent Experience', plain: 'Support Central Agent Experience', name: 'Support Central Agent Experience',
       videoDesc: '5:48 Agent Workspace tour', pdfDesc: '10-page Agent Workspace guide',
       cardDesc: 'Find your work in the Agent Workspace, request a Support Central license, and handle tickets the Liberty way.',
       video: 'https://media.escosuave.com/support-central-agent-tour-v2.mp4',
