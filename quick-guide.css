@@ -199,3 +199,57 @@ li.sc-qg-nav-item .es-gd, li.sc-qg-nav-item .es-gd-menu{z-index:1200}
     max-height: 40px !important;
   }
 }
+
+/* Article card buttons. Beat Help Center theme .article-body a colors, including :visited. */
+[data-sc-qg-card="1"] .sc-qg-card-acts,
+.article-body [data-sc-qg-card="1"] .sc-qg-card-acts {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:link,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:visited,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:hover,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:focus,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:active,
+[data-sc-qg-card="1"] a.sc-qg-card-watch:link,
+[data-sc-qg-card="1"] a.sc-qg-card-watch:visited,
+[data-sc-qg-card="1"] a.sc-qg-card-watch:hover,
+[data-sc-qg-card="1"] a.sc-qg-card-watch:focus,
+[data-sc-qg-card="1"] a.sc-qg-card-watch:active {
+  color: #FFFFFF !important;
+  background-color: #0D1B35 !important;
+  text-decoration: none !important;
+}
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch:hover,
+[data-sc-qg-card="1"] a.sc-qg-card-watch:hover {
+  background-color: #162B52 !important;
+}
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-watch span,
+[data-sc-qg-card="1"] a.sc-qg-card-watch span {
+  color: #FFFFFF !important;
+}
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:link,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:visited,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:hover,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:focus,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-pdf:active,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:link,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:visited,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:hover,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:focus,
+.article-body [data-sc-qg-card="1"] a.sc-qg-card-hub:active,
+[data-sc-qg-card="1"] a.sc-qg-card-pdf:link,
+[data-sc-qg-card="1"] a.sc-qg-card-pdf:visited,
+[data-sc-qg-card="1"] a.sc-qg-card-pdf:hover,
+[data-sc-qg-card="1"] a.sc-qg-card-pdf:focus,
+[data-sc-qg-card="1"] a.sc-qg-card-pdf:active,
+[data-sc-qg-card="1"] a.sc-qg-card-hub:link,
+[data-sc-qg-card="1"] a.sc-qg-card-hub:visited,
+[data-sc-qg-card="1"] a.sc-qg-card-hub:hover,
+[data-sc-qg-card="1"] a.sc-qg-card-hub:focus,
+[data-sc-qg-card="1"] a.sc-qg-card-hub:active {
+  color: #0D1B35 !important;
+  text-decoration: none !important;
+}
