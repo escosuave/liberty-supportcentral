@@ -76,12 +76,12 @@
       pdf: HUB + '/guides/Support_Central_Agent_Quick_Guide_v1.pdf', page: HUB + '/agent/'
     },
     'fusion-check-printer': {
-      id: 'fusion-check-printer', title: 'How do I install, configure, and print from the new <em>Fusion Check Printer App</em> (Previously OCP)', plain: 'How do I install, configure, and print from the new Fusion Check Printer App (Previously OCP)', name: 'How do I install, configure, and print from the new Fusion Check Printer App (Previously OCP)',
+      id: 'fusion-check-printer', title: 'How do I install, configure, and print from the new <em>Fusion Check Printer App</em> (Formerly OCP)', plain: 'How do I install, configure, and print from the new Fusion Check Printer App (Formerly OCP)', name: 'How do I install, configure, and print from the new Fusion Check Printer App (Formerly OCP)',
       videoDesc: '6:01 walkthrough', pdfDesc: '8-page illustrated guide',
       cardDesc: 'Install and register Fusion Check Print, configure your local MICR printer, align a test check, print checks and PDF reports, and move computers yourself.',
       video: 'https://media.escosuave.com/fusion-check-printer-tour-v2.mp4',
       captions: HUB + '/captions/fusion-check-printer-tour-v2.vtt',
-      pdf: HUB + '/guides/Fusion_Check_Printer_Quick_Guide_v1.pdf', page: HUB + '/fusion-check-printer/'
+      pdf: HUB + '/guides/Fusion_Check_Printer_Quick_Guide_v2.pdf', page: HUB + '/fusion-check-printer/'
     }
   };
   var SECTIONS = [
