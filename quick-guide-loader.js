@@ -64,7 +64,7 @@
       videoDesc: '4:45 walkthrough', pdfDesc: '8-page illustrated guide',
       cardDesc: 'Download Support Central Remote, share your 9-digit session code, and close the window when the agent is done.',
       video: 'https://media.escosuave.com/remote-access-tour-v1.mp4',
-      captions: HUB + '/captions/remote-access-tour-v1.vtt',
+      captions: HUB + '/captions/remote-access-tour-v2.vtt',
       pdf: HUB + '/guides/Remote_Access_Quick_Guide_v1.pdf', page: HUB + '/remote-access/'
     },
     'agent': {
