@@ -55,8 +55,8 @@
       id: 'esign-pads', title: 'How Do I Install <em>Electronic Signature Pads?</em>', plain: 'How Do I Install Electronic Signature Pads?', name: 'How Do I Install Electronic Signature Pads?',
       videoDesc: '7:34 walkthrough', pdfDesc: '11-page illustrated guide',
       cardDesc: 'Install Standard HSB and BSB Topaz signature pads, add the Chrome extension, and test the pad before you use it.',
-      video: 'https://media.escosuave.com/electronic-signature-pads-tour-v2.mp4',
-      captions: HUB + '/captions/electronic-signature-pads-tour-v2.vtt',
+      video: 'https://media.escosuave.com/electronic-signature-pads-tour-v3.mp4',
+      captions: HUB + '/captions/electronic-signature-pads-tour-v3.vtt',
       pdf: HUB + '/guides/Electronic_Signature_Pads_Quick_Guide_v1.pdf', page: HUB + '/esign-pads/'
     },
     'remote-access': {
