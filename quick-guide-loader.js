@@ -32,7 +32,7 @@
       videoDesc: '3:08 walkthrough', pdfDesc: '6-page illustrated guide',
       cardDesc: 'Find the Advisories and Updates panel, read the color-coded badges, and check alerts before you open a ticket.',
       video: 'https://media.escosuave.com/advisories-and-updates-tour-v3.mp4',
-      captions: HUB + '/captions/advisories-and-updates-tour-v3.vtt',
+      captions: HUB + '/captions/advisories-and-updates-tour-v4.vtt',
       pdf: HUB + '/guides/Advisories_and_Updates_Quick_Guide_v2.pdf', page: HUB + '/advisories/'
     },
     'drake-install': {
