@@ -16,7 +16,7 @@
       videoDesc: '6:27 walkthrough', pdfDesc: '14-page illustrated guide',
       cardDesc: 'Sign in, search the Knowledge Base, submit Tech Support and Tax Support tickets, and track them to resolution.',
       video: 'https://media.escosuave.com/support-central-end-user-tour-v5.mp4',
-      captions: HUB + '/captions/support-central-end-user-tour-v5.vtt',
+      captions: HUB + '/captions/support-central-end-user-tour-v6.vtt',
       pdf: HUB + '/guides/Support_Central_End_User_Quick_Guide_v4.pdf', page: HUB + '/end-user/'
     },
     'equipment': {
