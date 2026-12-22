@@ -40,7 +40,7 @@
       videoDesc: '9:11 walkthrough', pdfDesc: '14-page illustrated guide',
       cardDesc: 'Find your Drake account numbers, download the official Liberty installer, and set up Drake for a standalone or networked office.',
       video: 'https://media.escosuave.com/drake-desktop-install-tour-v3.mp4',
-      captions: HUB + '/captions/drake-desktop-install-tour-v3.vtt',
+      captions: HUB + '/captions/drake-desktop-install-tour-v4.vtt',
       pdf: HUB + '/guides/Drake_Desktop_Install_Quick_Guide_v1.pdf', page: HUB + '/drake-install/'
     },
     'tech-audit': {
