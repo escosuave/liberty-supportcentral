@@ -139,6 +139,15 @@ li.sc-qg-nav-item .es-gd, li.sc-qg-nav-item .es-gd-menu{z-index:1200}
 .header, .nav-wrapper-desktop, .nav-wrapper-desktop .user-nav, ul.user-nav-list{overflow:visible}
 .sc-qg .es-gd-menu{width:min(380px,calc(100vw - 24px));max-height:var(--gd-maxh,none);overflow:visible}
 .sc-qg .es-gd-in{max-height:inherit}
+/* Keep an expanded Video Guides or PDF Guides list inside the painted panel.
+   The menu caps its height to the space below the header (max-height: var(--gd-maxh)) but left
+   overflow visible, so on shorter screens the lower rows spilled past the panel background and
+   sat directly on the page. Scroll the inner content instead, as the footer Torch menu does,
+   which keeps the arrow outside the panel visible. */
+.sc-qg .es-gd-menu .es-gd-in{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-radius:17px;scrollbar-width:thin;scrollbar-color:rgba(200,153,58,.55) transparent}
+.sc-qg .es-gd-menu .es-gd-in::-webkit-scrollbar{width:6px}
+.sc-qg .es-gd-menu .es-gd-in::-webkit-scrollbar-thumb{background:rgba(200,153,58,.55);border-radius:6px}
+.sc-qg .es-gd-menu .es-gd-in::-webkit-scrollbar-track{background:transparent}
 .sc-qg .es-gd-menu .es-gd-foot a{color:var(--es-gold-lt)}
 
 /* ===== Video Guides and PDF Guides trays (no tabs) ===== */
