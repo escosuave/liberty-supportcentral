@@ -1,0 +1,431 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:04.213
+Welcome to the Quick Guide for
+the new Fusion Check Printer App,
+
+2
+00:00:04.233 --> 00:00:06.529
+previously known as OCP.
+
+3
+00:00:09.418 --> 00:00:12.372
+Check printing now lives right inside Fusion,
+
+4
+00:00:12.392 --> 00:00:15.892
+in the Checks to Print widget
+on the Fusion homepage.
+
+5
+00:00:15.912 --> 00:00:20.472
+The old desktop application was
+called OCP. It is now retired.
+
+6
+00:00:21.599 --> 00:00:25.391
+With Fusion Check Print, there is
+no separate legacy desktop app,
+
+7
+00:00:25.411 --> 00:00:27.866
+you can print all of your checks in one step,
+
+8
+00:00:27.886 --> 00:00:30.341
+and you can move to a new computer yourself.
+
+9
+00:00:30.361 --> 00:00:33.716
+On screen, the program is
+called Liberty Check Print.
+
+10
+00:00:33.736 --> 00:00:37.110
+Liberty Check Print and Fusion
+Check Print are the same app.
+
+11
+00:00:37.911 --> 00:00:42.988
+Before you start, make sure you have
+what you need. Windows 11 is required.
+
+12
+00:00:43.008 --> 00:00:46.225
+Windows 10 will still run the
+app, but it is not supported.
+
+13
+00:00:46.961 --> 00:00:53.208
+Your computer needs a TPM 2.0 security
+chip or higher to register your office.
+
+14
+00:00:53.228 --> 00:00:58.233
+To check it, press the Windows
+key plus R, type tpm.msc,
+
+15
+00:00:58.253 --> 00:00:59.933
+and look at the Specification version.
+
+16
+00:01:00.533 --> 00:01:04.429
+You also need a MICR check printer
+installed locally in Windows,
+
+17
+00:01:04.449 --> 00:01:10.529
+plus MICR toner and check stock. Network
+printers are not listed or supported.
+
+18
+00:01:10.549 --> 00:01:14.060
+Only one computer can be registered
+for check printing at a time.
+
+19
+00:01:14.860 --> 00:01:21.332
+Let's install Fusion Check Print. Sign
+in to Fusion at fusion.libertytax.net.
+
+20
+00:01:21.352 --> 00:01:24.682
+On the Fusion homepage, find
+the Checks to Print widget.
+
+21
+00:01:24.702 --> 00:01:26.832
+If the client is not installed,
+
+22
+00:01:26.852 --> 00:01:31.445
+it says Check Print client not detected
+on this computer. Select Install.
+
+23
+00:01:32.045 --> 00:01:36.504
+The Set up Liberty Check Print
+dialog opens at Step 1, Install.
+
+24
+00:01:36.524 --> 00:01:41.181
+Select Download installer.
+The installer is an .msi file.
+
+25
+00:01:41.781 --> 00:01:43.434
+Open the downloaded file.
+
+26
+00:01:43.454 --> 00:01:47.472
+When Windows asks if you want to allow
+this app to make changes to your device,
+
+27
+00:01:47.492 --> 00:01:52.547
+select Yes. The installer may open
+for a second and close by itself.
+
+28
+00:01:52.567 --> 00:01:53.673
+That means it installed.
+
+29
+00:01:54.273 --> 00:01:58.857
+If your browser asks to open
+Liberty.CheckPrint.Client, select Open.
+
+30
+00:01:58.877 --> 00:02:01.719
+Check Always allow to stop
+the prompt from coming back.
+
+31
+00:02:01.739 --> 00:02:05.299
+Then, back in the Set up dialog,
+select I've installed it - Check.
+
+32
+00:02:06.099 --> 00:02:09.821
+Next is Step 2, Register.
+Open the office list.
+
+33
+00:02:09.841 --> 00:02:14.008
+It shows only the offices under
+your login. Select your office.
+
+34
+00:02:14.028 --> 00:02:18.473
+In this example, the office is 12345.
+
+35
+00:02:19.073 --> 00:02:20.699
+Select Register printer.
+
+36
+00:02:20.719 --> 00:02:25.405
+There are no registration codes, and you
+do not type an Entity or Office number.
+
+37
+00:02:26.005 --> 00:02:28.450
+Fusion confirms the registration,
+
+38
+00:02:28.470 --> 00:02:33.300
+and the registered office shows as the
+printer office on the Checks to Print screen.
+
+39
+00:02:33.320 --> 00:02:36.612
+If you see that Check Print is
+installed on another workstation,
+
+40
+00:02:36.632 --> 00:02:40.684
+restart the computer, then use Recheck
+this workstation in the gear menu.
+
+41
+00:02:41.483 --> 00:02:43.260
+Now configure your check printer.
+
+42
+00:02:43.280 --> 00:02:47.222
+Select the gear icon in the widget,
+then select Configure printer.
+
+43
+00:02:47.242 --> 00:02:50.383
+The first time, the Set up
+dialog takes you to this step.
+
+44
+00:02:50.983 --> 00:02:54.306
+Choose your MICR check printer
+from the Check printer list.
+
+45
+00:02:54.326 --> 00:02:58.531
+If the list is empty or out of
+date, select Refresh printers.
+
+46
+00:02:58.551 --> 00:03:00.135
+Then select Save printer.
+
+47
+00:03:00.735 --> 00:03:02.487
+Next, print a test check.
+
+48
+00:03:02.507 --> 00:03:06.312
+Load check stock face-down,
+with the bottom toward the printer,
+
+49
+00:03:06.332 --> 00:03:10.575
+as shown on the screen. Select the
+gear icon, then Print a test check.
+
+50
+00:03:10.595 --> 00:03:12.859
+The test check is a practice check only.
+
+51
+00:03:13.459 --> 00:03:15.881
+Compare the test check with an aligned check.
+
+52
+00:03:15.901 --> 00:03:19.256
+If the MICR line is not in
+the clear band at the bottom,
+
+53
+00:03:19.276 --> 00:03:23.156
+adjust it with the arrow buttons,
+about 0.01 in each, and select Save.
+
+54
+00:03:23.176 --> 00:03:29.824
+Print another test check, and repeat until
+the MICR line is positioned correctly.
+
+55
+00:03:30.624 --> 00:03:34.315
+Now let's print real checks.
+Open the Checks to Print screen.
+
+56
+00:03:34.335 --> 00:03:36.052
+Select the checks you want to print,
+
+57
+00:03:36.072 --> 00:03:38.965
+or select the top checkbox
+to select all of them.
+
+58
+00:03:38.985 --> 00:03:42.205
+Most offices print all checks in one step.
+
+59
+00:03:42.805 --> 00:03:46.796
+Select Print selected. A check
+leaves the list after it prints,
+
+60
+00:03:46.816 --> 00:03:50.417
+and checks more than two
+days old show as overdue.
+
+61
+00:03:51.017 --> 00:03:54.638
+The Print Summary Report dialog
+shows the Check Print Report,
+
+62
+00:03:54.658 --> 00:03:58.534
+which lists what printed.
+Print it, or save it as a PDF.
+
+63
+00:03:59.133 --> 00:04:03.714
+Need to reprint a check? Select the
+gear icon, then Reprint a check.
+
+64
+00:04:03.734 --> 00:04:07.077
+You can reprint within 48 hours in the app.
+
+65
+00:04:07.097 --> 00:04:11.527
+For a check from a prior year,
+or a reissue after 48 hours,
+
+66
+00:04:11.547 --> 00:04:14.810
+submit a Support Central ticket
+for Financial Products Support.
+
+67
+00:04:15.610 --> 00:04:21.511
+Fusion also handles reports. Zero
+dollar disbursements open as a PDF.
+
+68
+00:04:21.531 --> 00:04:25.836
+In the Zero Dollar Disbursements
+section, select Print to PDF.
+
+69
+00:04:25.856 --> 00:04:30.342
+View the report first, then print it on a
+standard printer if you need a paper copy.
+
+70
+00:04:30.942 --> 00:04:36.991
+To find debit card, decline, and direct
+deposit records, select Debit Card, Decline,
+
+71
+00:04:37.011 --> 00:04:39.451
+Direct Deposit Report in the widget header.
+
+72
+00:04:40.240 --> 00:04:45.952
+The gear option Mark Debit/Decline/DDR
+as printed applies only to that report.
+
+73
+00:04:45.972 --> 00:04:50.292
+When it is on, records are marked
+printed when the report is generated.
+
+74
+00:04:50.312 --> 00:04:53.052
+When it is off, those records are not marked.
+
+75
+00:04:53.072 --> 00:04:57.118
+Viewing and printing these reports
+does not require Fusion Check Print.
+
+76
+00:04:57.584 --> 00:04:59.484
+Keep Fusion Check Print up to date.
+
+77
+00:04:59.504 --> 00:05:02.934
+When the widget says a newer
+Check Print client is available,
+
+78
+00:05:02.954 --> 00:05:08.397
+update before you print or reprint.
+Select Update, then Download installer,
+
+79
+00:05:08.417 --> 00:05:10.598
+and install it the same
+way you did the first time.
+
+80
+00:05:11.198 --> 00:05:15.039
+To move to a new computer, go to
+the computer that is registered now,
+
+81
+00:05:15.059 --> 00:05:18.959
+select the gear icon, then
+Unregister and uninstall.
+
+82
+00:05:18.979 --> 00:05:23.159
+On the new computer, install
+and register Fusion Check Print,
+
+83
+00:05:23.179 --> 00:05:25.739
+then set up your printer.
+You do this yourself.
+
+84
+00:05:25.759 --> 00:05:29.433
+Technical Support no longer
+needs to reset your registration.
+
+85
+00:05:29.892 --> 00:05:34.315
+Quick recap. Install Fusion Check
+Print from the Checks to Print widget,
+
+86
+00:05:34.335 --> 00:05:35.915
+and register your office.
+
+87
+00:05:35.935 --> 00:05:41.415
+Configure your MICR printer, and print
+a test check to align the MICR line.
+
+88
+00:05:41.435 --> 00:05:45.278
+Print your checks with Print selected,
+review the Check Print Report,
+
+89
+00:05:45.298 --> 00:05:47.911
+and run reports as PDFs when you need them.
+
+90
+00:05:48.511 --> 00:05:53.862
+If you need help, sign in at
+https://supportcentral.libertytax.net/ and submit a ticket.
+
+91
+00:05:53.882 --> 00:05:54.804
+Thank you for watching.
