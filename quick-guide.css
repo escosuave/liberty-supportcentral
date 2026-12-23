@@ -136,7 +136,7 @@ html.es-lock{overflow:hidden}
 .user-nav-list > li.sc-qg-nav-item, li.sc-qg-nav-item{display:inline-flex;align-items:center;list-style:none;margin:0 18px 0 0;padding:0;vertical-align:middle;overflow:visible}
 li.sc-qg-nav-item::marker{content:none}
 li.sc-qg-nav-item .es-gd, li.sc-qg-nav-item .es-gd-menu{z-index:1200}
-.header, .nav-wrapper-desktop, .nav-wrapper-desktop .user-nav, ul.user-nav-list{overflow:visible}
+.header, .nav-wrapper-desktop, .nav-wrapper-desktop .user-nav, ul.user-nav-list, .nav-wrapper-mobile{overflow:visible}
 .sc-qg .es-gd-menu{width:min(380px,calc(100vw - 24px));max-height:var(--gd-maxh,none);overflow:visible}
 .sc-qg .es-gd-in{max-height:inherit}
 /* Keep an expanded Video Guides or PDF Guides list inside the painted panel.
@@ -185,8 +185,29 @@ li.sc-qg-nav-item .es-gd, li.sc-qg-nav-item .es-gd-menu{z-index:1200}
 .es-gd-foot a:hover,.es-gd-foot a:focus-visible{color:#fff;text-decoration:underline}
 .sc-qg-md{z-index:2147483000}
 
+/* Compact Quick Guides control in the mobile header bar, left of the hamburger. */
+.sc-qg-mobile-mount{display:none}
+.sc-qg-mobile-mount .es-gd, .sc-qg-mobile-mount .es-gd-menu{z-index:1200}
 @media (max-width:767px){
   li.sc-qg-nav-item{display:none}
+  .header{flex-wrap:nowrap}
+  .header .nav-wrapper-mobile, .nav-wrapper-mobile{display:inline-flex;align-items:center;flex:0 0 auto}
+  .sc-qg-mobile-mount{display:inline-flex;align-items:center;flex:0 0 auto;margin:0 8px 0 0;padding:0;vertical-align:middle}
+  .sc-qg-mobile .es-gd-btn{height:32px;padding:0 10px 0 8px;gap:6px;font-size:12px}
+  .sc-qg-mobile .es-q,.sc-qg-mobile .es-q svg{width:16px;height:16px}
+  .sc-qg-mobile .es-gd-ch{display:none}
+  .header .logo{min-width:0;flex:1 1 auto}
+  .header .logo img,
+  .logo img[src*="support-central-logo-option-1"],
+  .header .logo img[src*="support-central-logo-option-1"]{max-width:100% !important;width:auto !important;height:auto !important;max-height:36px !important;object-fit:contain;object-position:left center}
+}
+@media (max-width:359px){
+  .sc-qg-mobile-mount{margin-right:6px}
+  .sc-qg-mobile .es-gd-btn{height:30px;padding:0 8px 0 7px;gap:5px;font-size:11px}
+  .sc-qg-mobile .es-q,.sc-qg-mobile .es-q svg{width:15px;height:15px}
+  .header .logo img,
+  .logo img[src*="support-central-logo-option-1"],
+  .header .logo img[src*="support-central-logo-option-1"]{max-height:28px !important}
 }
 @media (max-width:680px){
   .sc-qg .es-gd-menu{position:fixed;left:12px;right:12px;width:auto;top:var(--gd-top,64px);overflow-y:auto;max-height:calc(100vh - var(--gd-top,64px) - 16px)}
@@ -206,6 +227,20 @@ li.sc-qg-nav-item .es-gd, li.sc-qg-nav-item .es-gd-menu{z-index:1200}
   .header .logo img[src*="support-central-logo-option-1"] {
     height: 36px !important;
     max-height: 40px !important;
+  }
+}
+@media (max-width: 767px) {
+  .logo img[src*="support-central-logo-option-1"],
+  .header .logo img[src*="support-central-logo-option-1"] {
+    height: auto !important;
+    max-height: 36px !important;
+    max-width: 100% !important;
+  }
+}
+@media (max-width: 359px) {
+  .logo img[src*="support-central-logo-option-1"],
+  .header .logo img[src*="support-central-logo-option-1"] {
+    max-height: 28px !important;
   }
 }
 
