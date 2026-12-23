@@ -1,7 +1,8 @@
 /*!
  * Support Central Quick Guides loader (GitHub Pages edition, v2)
  * Adds the glowing Quick Guides pill to the left of Submit a Ticket in the Support Central header,
- * with Video Guides and PDF Guides trays (End User first, Agent Experience second) and the
+ * and a compact Quick Guides button in the mobile header bar, left of the hamburger.
+ * Opens Video Guides and PDF Guides trays (End User first, Agent Experience second) and the
  * in-window Video and PDF viewer. Pairs with quick-guide.css from the same folder.
  */
 (function () {
@@ -124,6 +125,7 @@
   var hoverOK = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
   var viewer = null;
   var activeMenu = null;
+  var menus = [];
   var captionCache = {};
 
   function ensureFonts() {
@@ -237,7 +239,7 @@
       clearTimeout(v.t);
       v.source = source || 'sc-loader';
       trackMediaOpen(cfg.id, kind === 'pdf' ? 'pdf' : 'video', v.source);
-      if (activeMenu) activeMenu.close();
+      closeMenus();
       v.cfg = cfg;
       v.opener = opener || null;
       site.innerHTML = cfg.title;
@@ -324,9 +326,10 @@
       '<span class="sc-qg-item-go" aria-hidden="true">' + GO + '</span>' +
       '</button></li>';
   }
-  function trayHTML(kind, i) {
+  function trayHTML(kind, i, suffix) {
     var label = kind === 'pdf' ? 'PDF Guides' : 'Video Guides';
     var desc = kind === 'pdf' ? 'Read illustrated step-by-step guides' : 'Watch short walkthroughs';
+    var trayId = 'sc-qg-tray-' + kind + (suffix || '');
     var inner = '';
     SECTIONS.forEach(function (s) {
       inner += '<div class="sc-qg-sec"><span>' + s.label + '</span><i aria-hidden="true"></i></div><ul class="sc-qg-items">';
@@ -334,13 +337,20 @@
       inner += '</ul>';
     });
     return '<div class="sc-qg-tray" data-tray="' + kind + '">' +
-      '<button type="button" class="es-gi sc-qg-tray-btn" aria-expanded="false" aria-controls="sc-qg-tray-' + kind + '" style="--i:' + i + '">' +
+      '<button type="button" class="es-gi sc-qg-tray-btn" aria-expanded="false" aria-controls="' + trayId + '" style="--i:' + i + '">' +
       '<span class="es-gi-tile" aria-hidden="true">' + (kind === 'pdf' ? IPDFI : IVIDI) + '</span>' +
       '<span class="es-txt"><span class="es-name">' + label + '</span><span class="es-desc">' + desc + '</span></span>' +
       '<span class="es-go sc-qg-tray-go" aria-hidden="true">' + GO + '</span>' +
       '</button>' +
-      '<div class="sc-qg-tray-body" id="sc-qg-tray-' + kind + '"><div class="sc-qg-tray-in">' + inner + '</div></div>' +
+      '<div class="sc-qg-tray-body" id="' + trayId + '"><div class="sc-qg-tray-in">' + inner + '</div></div>' +
       '</div>';
+  }
+
+  function closeMenus(except) {
+    for (var i = 0; i < menus.length; i++) {
+      if (menus[i] !== except) menus[i].close();
+    }
+    if (!except) activeMenu = null;
   }
 
   function findMount() {
@@ -365,18 +375,78 @@
     return null;
   }
 
-  function buildMenu(mount) {
+  function mobileHeaderWrap() {
+    var wrap = document.querySelector('.header .nav-wrapper-mobile') || document.querySelector('.nav-wrapper-mobile');
+    if (wrap) return wrap;
+    var header = document.querySelector('.header, header.header, header');
+    if (!header) return null;
+    var ham = header.querySelector('.menu-button-mobile, button[aria-controls="user-nav-mobile"], button.menu-button');
+    return ham ? ham.parentNode : null;
+  }
+
+  function mobileAnchor(wrap) {
+    if (!wrap) return null;
+    var hamburger = wrap.querySelector(
+      '.menu-button-mobile, button.menu-button, button[aria-controls="user-nav-mobile"], button[aria-controls="user-nav"], button[aria-label*="navigation"], button[aria-label*="Navigation"], button[aria-label*="menu"], button[aria-label*="Menu"]'
+    );
+    var profile = wrap.querySelector('.user-info, button.dropdown-toggle, .user-avatar');
+    if (profile && hamburger && hamburger.contains(profile)) profile = null;
+    if (profile && profile.closest && profile.closest('.menu-list-mobile, .user-nav-mobile, #user-nav-mobile, nav')) {
+      if (!hamburger || !hamburger.contains(profile)) profile = null;
+    }
+    var nodes = [];
+    if (profile) nodes.push(profile.closest('.user-info, .dropdown') || profile);
+    if (hamburger) nodes.push(hamburger);
+    if (!nodes.length) return hamburger || null;
+    nodes.sort(function (a, b) {
+      if (a === b) return 0;
+      var pos = a.compareDocumentPosition(b);
+      if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+      if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+      return 0;
+    });
+    return nodes[0];
+  }
+
+  function findMobileMount() {
+    var mount = document.getElementById('sc-qg-mount-mobile');
+    if (mount) return mount;
+    var wrap = mobileHeaderWrap();
+    if (!wrap) return null;
+    if (wrap.closest && wrap.closest('.menu-list-mobile, #user-nav-mobile')) return null;
+    var anchor = mobileAnchor(wrap);
+    if (!anchor || !anchor.parentNode) return null;
+    if (anchor.closest && anchor.closest('.menu-list-mobile, #user-nav-mobile, .user-nav-mobile')) return null;
+    var m = document.createElement('span');
+    m.className = 'sc-qg-mobile-mount';
+    m.id = 'sc-qg-mount-mobile';
+    anchor.parentNode.insertBefore(m, anchor);
+    return m;
+  }
+
+  function closeMobileNav() {
+    var wrap = mobileHeaderWrap();
+    if (!wrap) return;
+    var btn = wrap.querySelector('.menu-button-mobile[aria-expanded="true"], button.menu-button[aria-expanded="true"], button[aria-controls="user-nav-mobile"][aria-expanded="true"]');
+    if (btn) try { btn.click(); } catch (e) {}
+  }
+
+  function buildMenu(mount, opts) {
+    opts = opts || {};
+    var mobile = !!opts.mobile;
+    var suffix = mobile ? '-mobile' : '';
+    var menuId = 'sc-qg-menu' + suffix;
     var host = document.createElement('div');
-    host.className = 'es-gd sc-qg';
+    host.className = 'es-gd sc-qg' + (mobile ? ' sc-qg-mobile' : '');
     host.innerHTML =
-      '<button class="es-gd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sc-qg-menu">' +
+      '<button class="es-gd-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + menuId + '" aria-label="Quick Guides">' +
       '<span class="es-q" aria-hidden="true">' + IQ + '<i></i><i></i><i></i></span>' +
       '<span class="es-gd-t">Quick Guides</span>' +
       '<span class="es-gd-ch" aria-hidden="true">' + ICH + '</span>' +
       '</button>' +
-      '<div class="es-gd-menu" id="sc-qg-menu" role="region" aria-label="Quick Guides"><div class="es-gd-in">' +
+      '<div class="es-gd-menu" id="' + menuId + '" role="region" aria-label="Quick Guides"><div class="es-gd-in">' +
       '<div class="es-gd-head"><span class="es-eye">Quick Guides</span><span class="es-gd-sub">Choose how you want to learn</span></div>' +
-      '<div class="sc-qg-trays">' + trayHTML('video', 0) + trayHTML('pdf', 1) + '</div>' +
+      '<div class="sc-qg-trays">' + trayHTML('video', 0, suffix) + trayHTML('pdf', 1, suffix) + '</div>' +
       '<div class="es-gd-foot"><span>All guides on one page</span><a href="' + HUB + '/" target="_blank" rel="noopener noreferrer">Open Hub &#8599;</a></div>' +
       '</div></div>';
     mount.appendChild(host);
@@ -405,14 +475,21 @@
     }
     function set(open, pin) {
       clearTimeout(st.t);
-      if (open) place();
+      if (open) {
+        closeMenus(st);
+        if (mobile) closeMobileNav();
+        place();
+      }
       st.open = open;
       st.pinned = open && !!pin;
       host.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (!open) setTray(null);
+      if (open) activeMenu = st;
+      else if (activeMenu === st) activeMenu = null;
     }
     st.close = function () { set(false); };
+    menus.push(st);
     activeMenu = st;
 
     btn.addEventListener('click', function (e) {
@@ -840,6 +917,11 @@ var STAGE_CSS = [
       mount.setAttribute('data-sc-qg-built', 'true');
       if (!mount.classList.contains('sc-qg-nav-item')) mount.classList.add('sc-qg-nav-item');
       buildMenu(mount);
+    }
+    var mobileMount = findMobileMount();
+    if (mobileMount && !mobileMount.getAttribute('data-sc-qg-built')) {
+      mobileMount.setAttribute('data-sc-qg-built', 'true');
+      buildMenu(mobileMount, { mobile: true });
     }
     wireMobileLinks();
     initArticleCards();
